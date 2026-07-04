@@ -87,7 +87,7 @@ const projects: ProjectData[] = [
       "Synthesized audio feedback utilizing ElevenLabs streams text-to-speech directly back to the listener."
     ],
     githubUrl: "https://github.com/priyanshuraj20",
-    liveUrl: undefined,
+    liveUrl: "https://voxa-ai-pi.vercel.app/",
     demoUrl: "https://drive.google.com/file/d/1fnVjy_F1dfgKy0epVQU4JWQS-n90_xxx/view?usp=drive_link",
     isPrivate: true
   },
@@ -104,7 +104,7 @@ const projects: ProjectData[] = [
       "Express.js backend utilizing MongoDB to store clinical records, treatments, and operational statistics."
     ],
     githubUrl: "https://github.com/priyanshuraj20",
-    liveUrl: undefined,
+    liveUrl: "https://www.dentwise.live/",
     demoUrl: undefined,
     isPrivate: true
   }
