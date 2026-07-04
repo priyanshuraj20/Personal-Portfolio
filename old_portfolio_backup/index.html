@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Priyanshu Raj — Backend & AI Engineer</title>
+  
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Priyanshu Raj — Backend Engineer building production-grade, AI-powered software. Developer of HealthBridge, DentWise, and Voxa AI.">
+  <meta name="author" content="Priyanshu Raj">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Dynamic Ambient Effects -->
+  <canvas id="fx-canvas"></canvas>
+  <div id="aurora"></div>
+  <div id="spotlight"></div>
+  <div id="cur"></div>
+  <div id="progress"></div>
+
+  <!-- Header Navigation -->
+  <nav id="nav">
+    <div class="wrap navrow">
+      <div class="brand">
+        <span class="dot"></span>Priyanshu Raj
+      </div>
+      <div class="navlinks">
+        <a href="#home" class="active">Home</a>
+        <a href="#about">About</a>
+        <a href="#philosophy">Philosophy</a>
+        <a href="#projects">Projects</a>
+        <a href="#growth">Journey</a>
+        <a href="#stack">Stack</a>
+        <a href="#coding">Profiles</a>
+        <a href="#resume">Resume</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="navright">
+        <div class="kbd-hint" id="openPalette" title="Open command palette (Ctrl+K)">
+          <i data-lucide="search" style="width: 14px; height: 14px;"></i>
+          <span>Search</span>
+          <kbd>Ctrl K</kbd>
+        </div>
+        <button class="iconbtn" id="themeToggle" title="Toggle color theme">◑</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Command Palette Modal -->
+  <div id="palette-overlay">
+    <div id="palette">
+      <input id="paletteInput" type="text" placeholder="Jump to a section, link, or project..." autocomplete="off">
+      <div id="palette-results"></div>
+    </div>
+  </div>
+
+  <main>
+    <!-- Hero Section -->
+    <header class="hero" id="home">
+      <div class="bg-grid"></div>
+      <div class="wrap">
+        <div class="hero-grid">
+          <div class="hero-content">
+            <div class="eyebrow">SOFTWARE ENGINEER · BACKEND & AI SYSTEMS</div>
+            <h1>Building software that <span class="grad">solves real problems</span>.</h1>
+            <p class="lede">I'm Priyanshu Raj, a backend-leaning full-stack engineer from Parul University, shipping production-shaped AI products like HealthBridge, DentWise, and Voxa AI while training daily on Java, DSA, and system design.</p>
+            <div class="cta-row">
+              <a href="#projects" class="btn btn-primary magnetic">
+                <span>View Projects</span>
+                <i data-lucide="arrow-right" style="width: 16px; height: 16px;"></i>
+              </a>
+              <a href="Priyanshu_Raj_Resume.pdf" download="Priyanshu_Raj_Resume.pdf" class="btn btn-ghost magnetic">
+                <i data-lucide="download" style="width: 16px; height: 16px;"></i>
+                <span>Download Resume</span>
+              </a>
+              <a href="mailto:itzpriyanshudev@gmail.com" class="btn btn-ghost magnetic">
+                <i data-lucide="mail" style="width: 16px; height: 16px;"></i>
+                <span>Contact Me</span>
+              </a>
+            </div>
+          </div>
+          <div class="mascot-wrap">
+            <div class="mascot-glow"></div>
+            <div class="chip chip-1">
+              <span class="dot-active"></span>
+              <span>Building HealthBridge</span>
+            </div>
+            <div class="chip chip-2">
+              <span class="dot-active"></span>
+              <span>523 problems solved</span>
+            </div>
+            <div class="photo-frame">
+              <img src="profile.jpg" alt="Priyanshu Raj Profile Photo" loading="eager">
+              <div class="frame-edge"></div>
+            </div>
+            <div class="mascot-tag">&lt;PR /&gt;</div>
+          </div>
+        </div>
+
+        <!-- Live Status Dashboard Console -->
+        <div class="console">
+          <div class="console-top">
+            <div class="dots">
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+            <span>system.status — live from public profiles</span>
+          </div>
+          <div class="console-body">
+            <div class="stat">
+              <div class="num" data-count="523">0</div>
+              <div class="lbl">Problems Solved</div>
+              <div class="sub">LeetCode • Java / C++</div>
+            </div>
+            <div class="stat">
+              <div class="num" data-count="25">0</div>
+              <div class="lbl">GitHub Repositories</div>
+              <div class="sub">Public & Active</div>
+            </div>
+            <div class="stat">
+              <div class="num" data-count="1149">0</div>
+              <div class="lbl">CodeChef Rating</div>
+              <div class="sub">1★ • Div 4</div>
+            </div>
+            <div class="stat">
+              <div class="num" data-count="989">0</div>
+              <div class="lbl">Codeforces Rating</div>
+              <div class="sub">Newbie</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- About Section -->
+    <section id="about">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div class="eyebrow-sm">01 / About</div>
+          <h2>Why I build backend systems</h2>
+        </div>
+        <div class="about-grid">
+          <div class="reveal">
+            <p>I started out the way most engineers do — solving problems on paper, then in Java, then in whatever language the problem demanded. What kept me hooked wasn't the syntax, it was the moment a system holding real data, real users, and real edge cases actually held together.</p>
+            <p>That's why I gravitated toward <strong>backend engineering</strong>: the layer where correctness, architecture, and scale actually matter. Every feature I ship has to survive a database migration, a bad network, and a user who does the unexpected thing.</p>
+            <p>AI interests me for the same reason — not as a buzzword, but as a new kind of backend dependency. In HealthBridge, AI isn't a chatbot bolted onto a landing page; it's the reasoning layer behind symptom triage, insurance guidance, and prescription OCR. I care about where the model output is validated, cached, and falls back safely — not just where it's called.</p>
+            <p>I'm currently a Computer Science Engineering student at Parul University, spending my time roughly split between shipping full-stack products, training on Data Structures & Algorithms, and going deeper into Spring Boot, distributed systems, and cloud infrastructure.</p>
+          </div>
+          <div class="fact-list reveal">
+            <div class="fact"><span>Role</span><span>Backend & Full-Stack Engineer</span></div>
+            <div class="fact"><span>Focus</span><span>AI-Powered Products, System Design</span></div>
+            <div class="fact"><span>Education</span><span>Parul University — CSE</span></div>
+            <div class="fact"><span>Semester</span><span>5th (Ongoing)</span></div>
+            <div class="fact"><span>CPI</span><span>8.72 (0 Backlogs)</span></div>
+            <div class="fact"><span>Sem 4</span><span>SPI 8.74 • BL 0</span></div>
+            <div class="fact"><span>Sem 3</span><span>SPI 9.14 • BL 0</span></div>
+            <div class="fact"><span>Sem 2</span><span>SPI 8.30 • BL 0</span></div>
+            <div class="fact"><span>Sem 1</span><span>SPI 8.63 • BL 0</span></div>
+            <div class="fact"><span>Learning</span><span>Spring Boot, Microservices, AWS</span></div>
+            <div class="fact"><span>Goal</span><span>Software Development SDE</span></div>
+            <div class="fact"><span>Based In</span><span>India</span></div>
+            <div class="fact"><span>Email</span><span>itzpriyanshudev@gmail.com</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Engineering Philosophy Section -->
+    <section id="philosophy">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div class="eyebrow-sm">02 / Engineering Philosophy</div>
+          <h2>How I think about building software</h2>
+          <p>"Great software isn't measured by the amount of code written, but by the problems it solves."</p>
+        </div>
+        <div class="phil-grid reveal">
+          <div class="phil-card">
+            <div class="qm">”</div>
+            <p>I don't build projects to complete tutorials. I build software meant to be used — with real data models, real failure modes, and real users in mind.</p>
+          </div>
+          <div class="phil-card">
+            <div class="qm">”</div>
+            <p>Architecture matters more than frameworks. A well-separated backend outlives whatever frontend framework is trending this year.</p>
+          </div>
+          <div class="phil-card">
+            <div class="qm">”</div>
+            <p>Simple systems scale better than clever ones. I'd rather ship a boring, correct service than a clever one nobody can debug at 2 AM.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Work / Projects Section -->
+    <section id="projects">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div class="eyebrow-sm">03 / Featured Work</div>
+          <h2>Case studies, not just a project list</h2>
+          <p>Selected builds that reflect how I actually approach product and architecture decisions.</p>
+        </div>
+
+        <div class="project-grid reveal">
+          <!-- HealthBridge Card -->
+          <div class="pcard">
+            <div class="pcard-thumb">
+              <img src="aiHealthcare.png" alt="HealthBridge Application Screenshot" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+              <div class="thumb-placeholder">
+                <span>Add screenshot →</span>
+                <code>assets/proj-healthbridge.png</code>
+              </div>
+            </div>
+            <div class="pcard-body">
+              <h3>HealthBridge</h3>
+              <p>AI-powered unified healthcare platform connecting patients, hospitals and AI assistance for eligibility checks, bed tracking, prescription OCR, and symptom triage.</p>
+              <div class="stack-pills">
+                <span class="pill">React</span>
+                <span class="pill">Node.js</span>
+                <span class="pill">MongoDB</span>
+                <span class="pill">Gemini AI</span>
+              </div>
+              <div class="pcard-links">
+                <a href="https://github.com/priyanshuraj20/HealthBridge-AI-powered-Healthcare-Access-Hospital-Management-Platform" target="_blank" rel="noopener">
+                  <i data-lucide="github" style="width: 14px; height: 14px;"></i>
+                  <span>GitHub</span>
+                </a>
+                <a href="https://hospital-appointment-app-steel.vercel.app" target="_blank" rel="noopener">
+                  <i data-lucide="external-link" style="width: 14px; height: 14px;"></i>
+                  <span>Live</span>
+                </a>
+                <a href="#" class="btn-disabled" title="No demo video available">
+                  <span>No Demo Video</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Voxa AI Card -->
+          <div class="pcard">
+            <div class="pcard-thumb">
+              <img src="voxaai.png" alt="Voxa AI Platform Screenshot" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+              <div class="thumb-placeholder">
+                <span>Add screenshot →</span>
+                <code>assets/proj-voxa.png</code>
+              </div>
+            </div>
+            <div class="pcard-body">
+              <h3>Voxa AI</h3>
+              <p>Real-time multilingual speech translation platform exploring low-latency audio pipelines, speech processing models, and AI-assisted translation workflows.</p>
+              <div class="stack-pills">
+                <span class="pill">Speech Processing</span>
+                <span class="pill">AI/LLM Pipelines</span>
+                <span class="pill">Real-time Node</span>
+              </div>
+              <div class="pcard-links">
+                <a href="https://github.com/priyanshuraj20" target="_blank" rel="noopener">
+                  <i data-lucide="github" style="width: 14px; height: 14px;"></i>
+                  <span>GitHub</span>
+                </a>
+                <a href="#" class="btn-disabled">
+                  <span>Private Live</span>
+                </a>
+                <a href="#" class="btn-disabled">
+                  <span>No Demo Video</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- DentWise Card -->
+          <div class="pcard">
+            <div class="pcard-thumb">
+              <img src="dentwise.png" alt="DentWise Platform Screenshot" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+              <div class="thumb-placeholder">
+                <span>Add screenshot →</span>
+                <code>assets/proj-dentwise.png</code>
+              </div>
+            </div>
+            <div class="pcard-body">
+              <h3>DentWise</h3>
+              <p>Modern SaaS platform for digital dental clinic operations management, covering appointments scheduling, detailed digital patient records, and operation analytics.</p>
+              <div class="stack-pills">
+                <span class="pill">Full-Stack</span>
+                <span class="pill">Clinic Operations</span>
+                <span class="pill">SaaS Design</span>
+              </div>
+              <div class="pcard-links">
+                <a href="https://github.com/priyanshuraj20" target="_blank" rel="noopener">
+                  <i data-lucide="github" style="width: 14px; height: 14px;"></i>
+                  <span>GitHub</span>
+                </a>
+                <a href="#" class="btn-disabled">
+                  <span>Private Live</span>
+                </a>
+                <a href="#" class="btn-disabled">
+                  <span>No Demo Video</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="explore-more reveal">
+          <a href="https://github.com/priyanshuraj20" target="_blank" rel="noopener" class="btn btn-ghost magnetic">
+            <span>Explore More Projects on GitHub</span>
+            <i data-lucide="github" style="width: 16px; height: 16px;"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Growth Journey / Timeline Section -->
+    <section id="growth">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div class="eyebrow-sm">04 / Growth Arc</div>
+          <h2>How I got here</h2>
+          <p>Not a copy-pasted timeline — the actual order I built skills in, backend-first.</p>
+        </div>
+        <div class="arc reveal">
+          <div class="arc-item">
+            <div class="tag mono">Foundations</div>
+            <h4>Java, DSA & Problem Solving</h4>
+            <p>Built a disciplined daily problem-solving habit — completing 500+ problems on LeetCode, mostly in Java, with steady streaks and badge accomplishments.</p>
+          </div>
+          <div class="arc-item">
+            <div class="tag mono">Full-Stack</div>
+            <h4>React, Node.js & Databases</h4>
+            <p>Transitioned from raw algorithms to building applications — deploying React/Vite on the client side, Node/Express and MongoDB on the backend server.</p>
+          </div>
+          <div class="arc-item">
+            <div class="tag mono">AI Integration</div>
+            <h4>LLMs as a Backend Dependency</h4>
+            <p>Started integrating LLMs (Gemini, OpenRouter) as standard external services — designing proper validations, error fallbacks, and structured JSON parser models.</p>
+          </div>
+          <div class="arc-item">
+            <div class="tag mono">Current Focus</div>
+            <h4>Spring Boot, System Design & Cloud</h4>
+            <p>Currently deepening backend development fundamentals — studying Spring Boot microservices, containerization with Docker, Redis caching, and AWS scaling setups.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tech Stack Section -->
+    <section id="stack">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div class="eyebrow-sm">05 / Tech Stack</div>
+          <h2>What I build with</h2>
+        </div>
+        <div class="stack-cats reveal">
+          <div class="stack-cat">
+            <h4>Languages</h4>
+            <div class="items">
+              <span>Java</span>
+              <span>JavaScript</span>
+              <span>C++</span>
+              <span>SQL</span>
+              <span>Python</span>
+            </div>
+          </div>
+          <div class="stack-cat">
+            <h4>Frontend</h4>
+            <div class="items">
+              <span>React</span>
+              <span>Vite</span>
+              <span>TailwindCSS</span>
+              <span>HTML5/CSS3</span>
+            </div>
+          </div>
+          <div class="stack-cat">
+            <h4>Backend</h4>
+            <div class="items">
+              <span>Node.js</span>
+              <span>Express</span>
+              <span>Spring Boot</span>
+              <span>MongoDB</span>
+            </div>
+          </div>
+          <div class="stack-cat">
+            <h4>Cloud & Tools</h4>
+            <div class="items">
+              <span>Git & GitHub</span>
+              <span>Vercel</span>
+              <span>Docker</span>
+              <span>AWS Cloud</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Coding Profiles Section -->
+    <section id="coding">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div class="eyebrow-sm">06 / Programming Stats</div>
+          <h2>Public coding profiles</h2>
+          <p>Verified statistics and rating figures compiled from official profiles.</p>
+        </div>
+        <div class="profile-grid reveal">
+          <!-- LeetCode Profile -->
+          <div class="profile-card">
+            <div class="phead">
+              <h4>LeetCode</h4>
+              <span class="badge badge-gold mono">RANK 181,210</span>
+            </div>
+            <div class="pmetric"><span>Total Solved</span><span>523</span></div>
+            <div class="pmetric"><span>Java Solved</span><span>508</span></div>
+            <div class="pmetric"><span>C++ Solved</span><span>10</span></div>
+            <div class="pmetric"><span>MySQL Solved</span><span>5</span></div>
+            <div class="pmetric"><span>Top Competency</span><span>Dynamic Programming</span></div>
+            <a class="visit" href="https://leetcode.com/u/Priyanshuagr2005/" target="_blank" rel="noopener">
+              <span>View Profile</span>
+              <i data-lucide="external-link" style="width: 12px; height: 12px;"></i>
+            </a>
+          </div>
+
+          <!-- Codeforces Profile -->
+          <div class="profile-card">
+            <div class="phead">
+              <h4>Codeforces</h4>
+              <span class="badge badge-cyan mono">NEWBIE</span>
+            </div>
+            <div class="pmetric"><span>Current Rating</span><span>989</span></div>
+            <div class="pmetric"><span>Max Rating</span><span>989</span></div>
+            <div class="pmetric"><span>Problems Solved</span><span>25</span></div>
+            <div class="pmetric"><span>Max Active Streak</span><span>4 Days</span></div>
+            <a class="visit" href="https://codeforces.com/profile/priyanshu2005" target="_blank" rel="noopener">
+              <span>View Profile</span>
+              <i data-lucide="external-link" style="width: 12px; height: 12px;"></i>
+            </a>
+          </div>
+
+          <!-- CodeChef Profile -->
+          <div class="profile-card">
+            <div class="phead">
+              <h4>CodeChef</h4>
+              <span class="badge badge-gold mono">1★ · DIV 4</span>
+            </div>
+            <div class="pmetric"><span>Current Rating</span><span>1149</span></div>
+            <div class="pmetric"><span>Problems Solved</span><span>33</span></div>
+            <div class="pmetric"><span>Participated Contests</span><span>4</span></div>
+            <div class="pmetric"><span>Global Rating Rank</span><span>98,562</span></div>
+            <a class="visit" href="https://www.codechef.com/users/steam_steel_61" target="_blank" rel="noopener">
+              <span>View Profile</span>
+              <i data-lucide="external-link" style="width: 12px; height: 12px;"></i>
+            </a>
+          </div>
+
+          <!-- GFG Profile -->
+          <div class="profile-card">
+            <div class="phead">
+              <h4>GeeksforGeeks</h4>
+              <span class="badge badge-cyan mono">DSA</span>
+            </div>
+            <div class="pmetric"><span>Focus Area</span><span>DSA Practice</span></div>
+            <div class="pmetric"><span>Status</span><span>Active Solving</span></div>
+            <a class="visit" href="https://www.geeksforgeeks.org/profile/priyanshuagrwl" target="_blank" rel="noopener">
+              <span>View Profile</span>
+              <i data-lucide="external-link" style="width: 12px; height: 12px;"></i>
+            </a>
+          </div>
+
+          <!-- Codolio Profile -->
+          <div class="profile-card">
+            <div class="phead">
+              <h4>Codolio</h4>
+              <span class="badge badge-cyan mono">TRACKER</span>
+            </div>
+            <div class="pmetric"><span>Aggregated Stats</span><span>Unified CP Portfolio</span></div>
+            <div class="pmetric"><span>Account State</span><span>Synced</span></div>
+            <a class="visit" href="https://codolio.com/profile/priyanshu2005" target="_blank" rel="noopener">
+              <span>View Profile</span>
+              <i data-lucide="external-link" style="width: 12px; height: 12px;"></i>
+            </a>
+          </div>
+
+          <!-- GitHub Profile -->
+          <div class="profile-card">
+            <div class="phead">
+              <h4>GitHub</h4>
+              <span class="badge badge-gold mono">25 REPOS</span>
+            </div>
+            <div class="pmetric"><span>Public Repos</span><span>25</span></div>
+            <div class="pmetric"><span>Received Badges</span><span>Pull Shark, YOLO</span></div>
+            <div class="pmetric"><span>Primary Focus</span><span>Full-Stack & Backend</span></div>
+            <a class="visit" href="https://github.com/priyanshuraj20" target="_blank" rel="noopener">
+              <span>View Profile</span>
+              <i data-lucide="external-link" style="width: 12px; height: 12px;"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Achievements Section -->
+    <section id="achievements">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div class="eyebrow-sm">07 / Milestones</div>
+          <h2>Consistency, in receipts</h2>
+        </div>
+        <div class="ach-row reveal">
+          <div class="ach-chip"><span class="ico"></span><span>100 Days LeetCode Badge — 2026</span></div>
+          <div class="ach-chip"><span class="ico"></span><span>50 Days LeetCode Badge — 2026</span></div>
+          <div class="ach-chip"><span class="ico"></span><span>Active Problem-Solving Streak Badges</span></div>
+          <div class="ach-chip"><span class="ico"></span><span>CodeChef rating climb to 1149</span></div>
+          <div class="ach-chip"><span class="ico"></span><span>Parul University CPI 8.72 SDE track</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Resume Section -->
+    <section id="resume">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div class="eyebrow-sm">08 / Resume</div>
+          <h2>Curriculum Vitae</h2>
+        </div>
+        <div class="resume-box reveal">
+          <div class="resume-preview">
+            <embed src="Priyanshu_Raj_Resume.pdf" type="application/pdf">
+          </div>
+          <div class="resume-side">
+            <h4>Priyanshu Raj</h4>
+            <p>Computer Science Engineering student seeking Software Developer SDE / Backend SDE roles. Experienced in microservice architecture, API integration, and database operations.</p>
+            <p>Grade average of 8.72 CPI at Parul University, demonstrating continuous academic and professional consistency.</p>
+            <a href="Priyanshu_Raj_Resume.pdf" download="Priyanshu_Raj_Resume.pdf" class="btn btn-primary magnetic">
+              <i data-lucide="download" style="width: 16px; height: 16px;"></i>
+              <span>Download PDF</span>
+            </a>
+            <a href="mailto:itzpriyanshudev@gmail.com" class="btn btn-ghost magnetic">
+              <i data-lucide="mail" style="width: 16px; height: 16px;"></i>
+              <span>Send Email</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+      <div class="wrap">
+        <div class="contact-box reveal">
+          <h2>Let's build something real</h2>
+          <p>I am looking for SDE and Backend Software Engineering opportunities. If you have an opening or a project, reach out directly via email or check out my profiles below.</p>
+          <div class="contact-links">
+            <a href="mailto:itzpriyanshudev@gmail.com" class="btn btn-primary magnetic">
+              <i data-lucide="mail" style="width: 16px; height: 16px;"></i>
+              <span>Email Me</span>
+            </a>
+            <a href="https://github.com/priyanshuraj20" target="_blank" rel="noopener" class="btn btn-ghost magnetic">
+              <i data-lucide="github" style="width: 16px; height: 16px;"></i>
+              <span>GitHub</span>
+            </a>
+            <a href="https://linkedin.com/in/priyanshu-raj-8b4140308" target="_blank" rel="noopener" class="btn btn-ghost magnetic">
+              <i data-lucide="linkedin" style="width: 16px; height: 16px;"></i>
+              <span>LinkedIn</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="wrap footer-row">
+      <span>&copy; 2026 Priyanshu Raj. Made with pride and technical depth.</span>
+      <div class="flinks">
+        <a href="https://github.com/priyanshuraj20" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://linkedin.com/in/priyanshu-raj-8b4140308" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="mailto:itzpriyanshudev@gmail.com">Email</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scroll Top Button -->
+  <div class="scrolltop" id="scrollTop">
+    <i data-lucide="arrow-up" style="width: 20px; height: 20px;"></i>
+  </div>
+
+  <!-- Script Modules -->
+  <script src="script.js"></script>
+  
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    // Initialize Lucide Icons
+    lucide.createIcons();
+  </script>
+</body>
+</html>
