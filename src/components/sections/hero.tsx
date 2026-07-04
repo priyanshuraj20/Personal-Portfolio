@@ -144,7 +144,7 @@ export const Hero: React.FC<HeroProps> = ({ leetcodeSolved }) => {
             </Button>
             <Button
               variant="secondary"
-              href="public/Priyanshu_Raj_Resume.pdf"
+              href="/Priyanshu_Raj_Resume.pdf"
               external
             >
               <Download className="w-4 h-4 text-zinc-400" />

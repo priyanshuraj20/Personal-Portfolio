@@ -53,7 +53,7 @@ const projects: ProjectData[] = [
     ],
     githubUrl: "https://github.com/priyanshuraj20/HealthBridge-AI-powered-Healthcare-Access-Hospital-Management-Platform",
     liveUrl: "https://hospital-appointment-app-steel.vercel.app",
-    demoUrl: undefined,
+    demoUrl: "https://drive.google.com/file/d/1bmlLiMEdskNoVshI_fvixRYZtDu9yvU5/view?usp=drive_link",
     isPrivate: false
   },
   {
@@ -68,9 +68,9 @@ const projects: ProjectData[] = [
       "Next.js client syncing state updates with a Node/Express REST API.",
       "MongoDB database structure storing flexible daily itinerary records, costs, and collaborative travel lists."
     ],
-    githubUrl: "https://github.com/priyanshuraj20",
+    githubUrl: "https://github.com/priyanshuraj20/TravelLoop-Collaborative-Trip-Itinerary-Planner-Expense-Tracker",
     liveUrl: "https://travel-loop-beta.vercel.app/",
-    demoUrl: undefined,
+    demoUrl: "https://drive.google.com/file/d/1BLInizVVRW1weTKAKJhI_LMZP6vbv7GW/view?usp=drive_link",
     isPrivate: true
   },
   {
@@ -88,7 +88,7 @@ const projects: ProjectData[] = [
     ],
     githubUrl: "https://github.com/priyanshuraj20",
     liveUrl: undefined,
-    demoUrl: undefined,
+    demoUrl: "https://drive.google.com/file/d/1fnVjy_F1dfgKy0epVQU4JWQS-n90_xxx/view?usp=drive_link",
     isPrivate: true
   },
   {

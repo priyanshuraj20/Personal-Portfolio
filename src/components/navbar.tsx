@@ -92,7 +92,7 @@ export const NavBar: React.FC = () => {
         {/* CTA */}
         <div className="hidden md:flex items-center">
           <a
-            href="public/Priyanshu_Raj_Resume.pdf"
+            href="/Priyanshu_Raj_Resume.pdf"
             download="Priyanshu_Raj_Resume.pdf"
             className="group flex items-center gap-1 text-[10px] font-mono tracking-wider uppercase text-zinc-400 hover:text-white border border-zinc-800 px-3 py-1.5 rounded bg-zinc-950/40 transition-all duration-200"
           >
@@ -132,7 +132,7 @@ export const NavBar: React.FC = () => {
           })}
           <hr className="border-zinc-900 my-1" />
           <a
-            href="public/Priyanshu_Raj_Resume.pdf"
+            href="/Priyanshu_Raj_Resume.pdf"
             download="Priyanshu_Raj_Resume.pdf"
             onClick={() => setMobileMenuOpen(false)}
             className="flex items-center justify-between text-xs font-mono tracking-wider uppercase text-zinc-200 bg-zinc-950 border border-zinc-900 p-3 rounded hover:border-indigo-500/30 transition-all duration-200"

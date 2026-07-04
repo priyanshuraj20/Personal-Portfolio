@@ -129,7 +129,7 @@ export const Contact: React.FC = () => {
               <div className="flex flex-col sm:flex-row gap-3">
                 <Button
                   variant="primary"
-                  href="public/Priyanshu_Raj_Resume.pdf"
+                  href="/Priyanshu_Raj_Resume.pdf"
                   external
                   className="flex-grow flex justify-center gap-2"
                 >
