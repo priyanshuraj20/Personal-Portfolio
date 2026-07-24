@@ -4,7 +4,6 @@ import { About } from "@/components/sections/about";
 import { Projects } from "@/components/sections/projects";
 import { TechStack } from "@/components/sections/techstack";
 import { Profiles } from "@/components/sections/profiles";
-import { Achievements } from "@/components/sections/achievements";
 import { Contact } from "@/components/sections/contact";
 
 // Enable ISR (Incremental Static Regeneration) for the home page.
@@ -30,9 +29,6 @@ export default async function Home() {
 
       {/* Profiles Section */}
       <Profiles stats={stats} />
-
-      {/* Achievements Section */}
-      <Achievements />
 
       {/* Contact & Resume Section */}
       <Contact />
