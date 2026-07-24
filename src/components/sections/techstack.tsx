@@ -28,17 +28,6 @@ const skills: Skill[] = [
     )
   },
   {
-    name: "TypeScript",
-    category: "languages",
-    color: "hover:text-[#3178c6] hover:border-[#3178c6]/30 hover:bg-[#3178c6]/5",
-    svg: (
-      <svg className="w-6.5 h-6.5 rounded-[4px] overflow-hidden transition-transform duration-300 group-hover:scale-110" viewBox="0 0 24 24" fill="none">
-        <rect width="24" height="24" rx="2" fill="#3178C6"/>
-        <path d="M12.162 12.162H9.838v7.027H7.514v-7.027H5.19v-2.054h6.973v2.054zm6.649 2.216c0 1.25-.443 2.217-1.327 2.905-.884.688-2.057 1.032-3.52 1.032-1.282 0-2.36-.26-3.234-.78v-2.274c.954.67 1.979 1.004 3.076 1.004.72 0 1.284-.153 1.69-.459.406-.306.61-.758.61-1.356 0-.39-.104-.707-.312-.953-.208-.246-.503-.463-.884-.652-.38-.188-.938-.403-1.67-.643-.884-.29-1.554-.606-2.011-.947a3.523 3.523 0 0 1-1.206-1.564c-.267-.615-.4-1.312-.4-2.09 0-1.173.418-2.096 1.253-2.77C13.535 5.815 14.6 5.5 16.05 5.5c1.176 0 2.203.228 3.08.683v2.18c-.894-.572-1.84-.858-2.842-.858-.646 0-1.157.142-1.533.427-.376.285-.564.685-.564 1.2 0 .338.093.619.278.843.185.224.462.433.83.627.368.193.924.417 1.67.67.92.308 1.611.646 2.072 1.015.461.368.808.83 1.042 1.385.234.556.35 1.218.35 1.988z" fill="white"/>
-      </svg>
-    )
-  },
-  {
     name: "JavaScript",
     category: "languages",
     color: "hover:text-[#f7df1e] hover:border-[#f7df1e]/30 hover:bg-[#f7df1e]/5",
@@ -107,6 +96,17 @@ const skills: Skill[] = [
     )
   },
   {
+    name: "Supabase",
+    category: "backend",
+    color: "hover:text-[#3ecf8e] hover:border-[#3ecf8e]/30 hover:bg-[#3ecf8e]/5",
+    svg: (
+      <svg className="w-7 h-7 transition-transform duration-300 group-hover:scale-110" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M13.35 21.75c-.56.66-1.63.26-1.63-.6v-8.15h8.21c.88 0 1.34 1.05.74 1.7L13.35 21.75z" fill="#3ECF8E" />
+        <path d="M10.65 2.25c.56-.66 1.63-.26 1.63.6v8.15H4.07c-.88 0-1.34-1.05-.74-1.7L10.65 2.25z" fill="#3ECF8E" fillOpacity="0.7" />
+      </svg>
+    )
+  },
+  {
     name: "MongoDB",
     category: "backend",
     color: "hover:text-[#47a248] hover:border-[#47a248]/30 hover:bg-[#47a248]/5",
@@ -136,6 +136,29 @@ const skills: Skill[] = [
       <svg className="w-6.5 h-6.5 transition-transform duration-300 group-hover:scale-110" viewBox="0 0 24 24" fill="none">
         <path d="M12 2.69l5.66 9.8L12 21.31l-5.66-8.82L12 2.69M12 0L3.79 12.83 12 24l8.21-11.17L12 0z" fill="#0C344B" />
         <path d="M12 2.69L6.34 12.49 12 21.31v-18.62z" fill="#16A34A" />
+      </svg>
+    )
+  },
+  {
+    name: "LangChain",
+    category: "tools",
+    color: "hover:text-[#1cbf78] hover:border-[#1cbf78]/30 hover:bg-[#1cbf78]/5",
+    svg: (
+      <svg className="w-7 h-7 transition-transform duration-300 group-hover:scale-110" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" stroke="#1CBF78" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+      </svg>
+    )
+  },
+  {
+    name: "LangGraph",
+    category: "tools",
+    color: "hover:text-[#f97316] hover:border-[#f97316]/30 hover:bg-[#f97316]/5",
+    svg: (
+      <svg className="w-7 h-7 transition-transform duration-300 group-hover:scale-110" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="5" cy="12" r="3" fill="#F97316"/>
+        <circle cx="19" cy="6" r="3" fill="#F97316"/>
+        <circle cx="19" cy="18" r="3" fill="#F97316"/>
+        <path d="M7.8 10.6l8.4-3.2M7.8 13.4l8.4 3.2" stroke="#F97316" strokeWidth="2" strokeLinecap="round"/>
       </svg>
     )
   },
