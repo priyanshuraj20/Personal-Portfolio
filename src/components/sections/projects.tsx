@@ -39,6 +39,23 @@ interface ProjectData {
 
 const projects: ProjectData[] = [
   {
+    id: "moleculeiq",
+    title: "MoleculeIQ",
+    description: "AI-powered pharmaceutical research intelligence platform accelerating drug repurposing discovery through autonomous agentic pipelines.",
+    image: "/moleculeiq.png",
+    tags: ["React 18", "FastAPI", "LangGraph", "Upstash Redis", "Supabase", "Google OAuth", "TailwindCSS"],
+    problem: "Traditional pharmaceutical research requires manually searching fragmented databases across clinical trials, scientific literature, patent offices, and financial markets.",
+    solution: "Deploys 4 autonomous AI research agents in parallel via LangGraph to synthesize multi-domain evidence into a 0–100 Commercial Opportunity Score, real-time SSE streams, PDF exports, and structured JSON reports.",
+    architecture: [
+      "FastAPI backend orchestrates a 4-agent LangGraph workflow for parallel clinical, scientific literature, patent landscape, and market analysis.",
+      "Upstash Redis caching (24h TTL) and Server-Sent Events (SSE) deliver real-time agent progress streaming and low-latency cache hits.",
+      "Google OAuth 2.0 & PyJWT authentication integrated with Supabase PostgreSQL for secure identity management."
+    ],
+    githubUrl: "https://github.com/priyanshuraj20/MoleculeIq",
+    liveUrl: "https://molecule-iq.vercel.app",
+    isPrivate: false
+  },
+  {
     id: "healthbridge",
     title: "HealthBridge",
     description: "A full-stack unified healthcare access & affordability platform connecting patients, hospitals, and telemedicine consults.",
@@ -107,6 +124,22 @@ const projects: ProjectData[] = [
     liveUrl: "https://www.dentwise.live/",
     demoUrl: undefined,
     isPrivate: true
+  },
+  {
+    id: "ratelimiter",
+    title: "Promise Them Nothing Twice",
+    description: "Built for Trilogy Innovations' Internship Round (100% AI-Generated Codebase): A distributed Token Bucket rate limiter engineered entirely using AI agentic workflows (ChatGPT & Antigravity AI).",
+    image: "/ratelimiter.png",
+    tags: ["Java 21", "Spring Boot", "Redis 7", "Redis Lua", "100% AI Built", "Nginx", "Docker"],
+    problem: "Assigned by Trilogy Innovations for their internship evaluation: Enforce deterministic per-customer API quotas across multi-instance Spring Boot nodes with dynamic batch windows, built 100% using AI capabilities.",
+    solution: "Entire system architecture, atomic Redis Lua scripts, Spring Boot services, Nginx load balancer, and test harness were designed and implemented 100% through AI agents with documented session transcripts.",
+    architecture: [
+      "100% AI-Engineered Codebase for Trilogy Innovations' internship round, featuring complete session logs of prompt trajectories (ChatGPT & Antigravity AI).",
+      "Nginx load balancer routing stateless HTTP requests across 3 Spring Boot nodes backed by atomic Redis Lua script evaluation.",
+      "Java 21 virtual-thread load harness verifying multi-scenario quota boundaries (60 RPM, 300 RPM, 1200 RPM) across distributed nodes."
+    ],
+    githubUrl: "https://github.com/priyanshuraj20/ti-assignment-promise-them-nothin/tree/main/submissions/priyanshuraj20/promise-them-nothing-twice/",
+    isPrivate: false
   }
 ];
 
