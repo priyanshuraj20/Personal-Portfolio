@@ -104,7 +104,7 @@ const projects: ProjectData[] = [
       "Synthesized audio feedback utilizing ElevenLabs streams text-to-speech directly back to the listener."
     ],
     githubUrl: "https://github.com/priyanshuraj20",
-    liveUrl: "https://voxa-ai-pi.vercel.app/",
+    liveUrl: "https://voxa-ai-two.vercel.app/",
     demoUrl: "https://drive.google.com/file/d/1fnVjy_F1dfgKy0epVQU4JWQS-n90_xxx/view?usp=drive_link",
     isPrivate: true
   },
