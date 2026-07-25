@@ -28,6 +28,17 @@ const skills: Skill[] = [
     )
   },
   {
+    name: "Python",
+    category: "languages",
+    color: "hover:text-[#3776ab] hover:border-[#3776ab]/30 hover:bg-[#3776ab]/5",
+    svg: (
+      <svg className="w-7 h-7 transition-transform duration-300 group-hover:scale-110" viewBox="0 0 24 24" fill="none">
+        <path d="M11.916 0C5.69 0 6.074 2.7 6.074 2.7l.006 2.793h5.928v.838H3.774S0 5.86 0 12.115c0 6.255 3.3.6 6.002 6.002h3.582v-2.855s-.19-3.4 3.342-3.4h5.71s3.15.06 3.15-3.09V6.074S22.25 0 11.916 0zm-3.09 1.84a1.08 1.08 0 1 1 0 2.16 1.08 1.08 0 0 1 0-2.16z" fill="#3776AB"/>
+        <path d="M12.084 24c6.226 0 5.842-2.7 5.842-2.7l-.006-2.793h-5.928v-.838h8.232S24 18.14 24 11.885c0-6.255-3.3-.6-6.002-6.002h-3.582v2.855s.19 3.4-3.342 3.4h-5.71s-3.15-.06-3.15 3.09v2.793S1.75 24 12.084 24zm3.09-1.84a1.08 1.08 0 1 1 0-2.16 1.08 1.08 0 0 1 0 2.16z" fill="#FFD43B"/>
+      </svg>
+    )
+  },
+  {
     name: "JavaScript",
     category: "languages",
     color: "hover:text-[#f7df1e] hover:border-[#f7df1e]/30 hover:bg-[#f7df1e]/5",
@@ -76,6 +87,16 @@ const skills: Skill[] = [
     )
   },
   {
+    name: "FastAPI",
+    category: "backend",
+    color: "hover:text-[#009688] hover:border-[#009688]/30 hover:bg-[#009688]/5",
+    svg: (
+      <svg className="w-7 h-7 transition-transform duration-300 group-hover:scale-110" viewBox="0 0 24 24" fill="none">
+        <path d="M12 0C5.37 0 0 5.37 0 12s5.37 12 12 12 12-5.37 12-12S18.63 0 12 0zm.82 5.06l4.64 6.96h-3.84l.84 6.92-4.64-6.96h3.84l-.84-6.92z" fill="#009688"/>
+      </svg>
+    )
+  },
+  {
     name: "Node.js",
     category: "backend",
     color: "hover:text-[#339933] hover:border-[#339933]/30 hover:bg-[#339933]/5",
@@ -93,6 +114,17 @@ const skills: Skill[] = [
       <span className="text-[9px] px-2 py-0.5 border border-zinc-700 bg-zinc-950 font-mono font-bold tracking-tight transition-transform duration-300 group-hover:scale-110 uppercase text-zinc-300 rounded-[3px]">
         Express
       </span>
+    )
+  },
+  {
+    name: "Upstash Redis",
+    category: "backend",
+    color: "hover:text-[#dc382d] hover:border-[#dc382d]/30 hover:bg-[#dc382d]/5",
+    svg: (
+      <svg className="w-7 h-7 transition-transform duration-300 group-hover:scale-110" viewBox="0 0 24 24" fill="none">
+        <path d="M22.7 14.3l-10-5.8c-.4-.2-.9-.2-1.3 0l-10 5.8c-.4.2-.7.7-.7 1.2v3.7c0 .5.3.9.7 1.2l10 5.8c.2.1.4.2.7.2.2 0 .4-.1.7-.2l10-5.8c.4-.2.7-.7.7-1.2v-3.7c0-.5-.3-.9-.7-1.2z" fill="#DC382D"/>
+        <path d="M12 2.3L2 8.1l10 5.8 10-5.8-10-5.8z" fill="#A41E11"/>
+      </svg>
     )
   },
   {
@@ -136,6 +168,16 @@ const skills: Skill[] = [
       <svg className="w-6.5 h-6.5 transition-transform duration-300 group-hover:scale-110" viewBox="0 0 24 24" fill="none">
         <path d="M12 2.69l5.66 9.8L12 21.31l-5.66-8.82L12 2.69M12 0L3.79 12.83 12 24l8.21-11.17L12 0z" fill="#0C344B" />
         <path d="M12 2.69L6.34 12.49 12 21.31v-18.62z" fill="#16A34A" />
+      </svg>
+    )
+  },
+  {
+    name: "Docker",
+    category: "tools",
+    color: "hover:text-[#2496ed] hover:border-[#2496ed]/30 hover:bg-[#2496ed]/5",
+    svg: (
+      <svg className="w-7 h-7 transition-transform duration-300 group-hover:scale-110" viewBox="0 0 24 24" fill="none">
+        <path d="M13.983 11.078h2.119a.186.186 0 00.186-.185V9.006a.186.186 0 00-.186-.186h-2.119a.185.185 0 00-.185.186v1.887c0 .102.083.185.185.185m-2.954-5.43h2.118a.185.185 0 00.186-.186V3.575a.185.185 0 00-.186-.185h-2.118a.185.185 0 00-.185.185v1.887c0 .102.083.186.185.186m0 2.716h2.118a.185.185 0 00.186-.186V6.29a.185.185 0 00-.186-.185h-2.118a.185.185 0 00-.185.185v1.887c0 .102.083.186.185.186m-2.955 2.714h2.119a.186.186 0 00.185-.185V9.006a.185.185 0 00-.185-.186H8.074a.185.185 0 00-.185.186v1.887c0 .102.083.185.185.185m0-2.715h2.119a.186.186 0 00.185-.186V6.29a.185.185 0 00-.185-.185H8.074a.185.185 0 00-.185.185v1.887c0 .102.083.186.185.186m0-2.716h2.119a.186.186 0 00.185-.186V3.575a.186.186 0 00-.185-.185H8.074a.185.185 0 00-.185.185v1.887c0 .102.083.186.185.186m-2.955 5.431h2.119a.186.186 0 00.185-.185V9.006a.186.186 0 00-.185-.186H5.119a.185.185 0 00-.185.186v1.887c0 .102.083.185.185.185m0-2.715h2.119a.186.186 0 00.185-.186V6.29a.185.185 0 00-.185-.185H5.119a.185.185 0 00-.185.185v1.887c0 .102.083.186.185.186m-2.954 2.715h2.119a.185.185 0 00.185-.185V9.006a.185.185 0 00-.185-.186H2.165a.185.185 0 00-.185.186v1.887c0 .102.083.185.185.185M.016 12.441c.148 1.764 1.096 3.197 2.658 4.225 1.76 1.157 3.978 1.626 6.07 1.626 5.42 0 10.158-3.056 12.016-7.854.218-.046.433-.102.646-.17 1.341-.43 2.215-1.464 2.594-2.723-1.026.068-1.99-.214-2.738-.767-.34-.251-.606-.572-.816-.94-.882.26-1.802.39-2.748.39H.016z" fill="#2496ED"/>
       </svg>
     )
   },

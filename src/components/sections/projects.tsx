@@ -39,6 +39,23 @@ interface ProjectData {
 
 const projects: ProjectData[] = [
   {
+    id: "vyaparai",
+    title: "VyaparAI",
+    description: "Production-grade Agentic AI WhatsApp Business Ledger Assistant handling natural language, customer accounting, handwritten OCR bills, and voice notes.",
+    image: "/vyaparai.png",
+    tags: ["Agentic AI", "Python 3.12", "FastAPI", "PostgreSQL", "Upstash Redis", "Docker", "WhatsApp API", "Groq"],
+    problem: "Small business owners struggle with manual accounting apps requiring tedious form filling, leading to record-keeping friction and untracked credit ledger balances.",
+    solution: "Built a conversational WhatsApp assistant powered by an Agentic AI Planner tool-calling loop that handles Hinglish/English intent, parses handwritten OCR bills, transcribes Whisper voice notes, and manages temporary confirmation state in Upstash Redis.",
+    architecture: [
+      "FastAPI backend consuming Meta Cloud WhatsApp Webhooks, routing inputs to OpenRouter Agentic Planner for multi-step tool execution.",
+      "PostgreSQL (SQLAlchemy + AsyncPG) as the immutable source of truth paired with Upstash Redis for temporary 5-min confirmation states & deduplication.",
+      "Groq Llama 3.1 response refiner formatting structured business ledger cards, and OpenAI Whisper API processing audio voice commands."
+    ],
+    githubUrl: "https://github.com/priyanshuraj20/VyaparAi",
+    liveUrl: "https://vyaparai-jgo7.onrender.com/",
+    isPrivate: false
+  },
+  {
     id: "moleculeiq",
     title: "MoleculeIQ",
     description: "AI-powered pharmaceutical research intelligence platform accelerating drug repurposing discovery through autonomous agentic pipelines.",
