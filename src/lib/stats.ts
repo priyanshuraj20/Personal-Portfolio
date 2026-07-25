@@ -37,9 +37,18 @@ export const FALLBACK_STATS = {
   }
 };
 
+// Timeout helper to prevent Vercel static build hangs when external platform APIs are slow or blocked
+async function fetchWithTimeout(url: string, options: RequestInit = {}, timeoutMs = 4000) {
+  const signal = options.signal || AbortSignal.timeout(timeoutMs);
+  return fetch(url, {
+    ...options,
+    signal
+  });
+}
+
 export async function fetchLeetCode(username: string) {
   try {
-    const res = await fetch("https://leetcode.com/graphql", {
+    const res = await fetchWithTimeout("https://leetcode.com/graphql", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -69,7 +78,7 @@ export async function fetchLeetCode(username: string) {
         variables: { username }
       }),
       next: { revalidate: 3600 } // Cache for 1 hour
-    });
+    }, 4000);
     
     if (!res.ok) throw new Error("LeetCode response not ok");
     const json = await res.json();
@@ -128,8 +137,8 @@ export async function fetchLeetCode(username: string) {
 export async function fetchCodeforces(handle: string) {
   try {
     const [infoRes, statusRes] = await Promise.all([
-      fetch(`https://codeforces.com/api/user.info?handles=${handle}`, { next: { revalidate: 3600 } }),
-      fetch(`https://codeforces.com/api/user.status?handle=${handle}`, { next: { revalidate: 3600 } })
+      fetchWithTimeout(`https://codeforces.com/api/user.info?handles=${handle}`, { next: { revalidate: 3600 } }, 4000),
+      fetchWithTimeout(`https://codeforces.com/api/user.status?handle=${handle}`, { next: { revalidate: 3600 } }, 4000)
     ]);
 
     if (!infoRes.ok || !statusRes.ok) throw new Error("Codeforces api response not ok");
@@ -167,12 +176,12 @@ export async function fetchCodeforces(handle: string) {
 
 export async function fetchCodeChef(handle: string) {
   try {
-    const res = await fetch(`https://www.codechef.com/users/${handle}`, {
+    const res = await fetchWithTimeout(`https://www.codechef.com/users/${handle}`, {
       headers: {
         "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
       },
       next: { revalidate: 3600 }
-    });
+    }, 4000);
 
     if (!res.ok) throw new Error("CodeChef response not ok");
     const html = await res.text();
@@ -210,12 +219,12 @@ export async function fetchCodeChef(handle: string) {
 
 export async function fetchGitHub(username: string) {
   try {
-    const res = await fetch(`https://api.github.com/users/${username}`, {
+    const res = await fetchWithTimeout(`https://api.github.com/users/${username}`, {
       headers: {
         "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"
       },
       next: { revalidate: 3600 }
-    });
+    }, 4000);
 
     if (!res.ok) throw new Error("GitHub response not ok");
     const json = await res.json();
