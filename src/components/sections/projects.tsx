@@ -380,69 +380,72 @@ const FeaturedCard: React.FC<{
     whileInView={{ opacity: 1, y: 0 }}
     viewport={{ once: true, margin: "-50px" }}
     transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-    className="col-span-full mb-4"
+    className="col-span-full mb-8"
   >
-    <div className="group relative rounded-2xl overflow-hidden border border-white/[0.06] bg-[#0c0d12]/80 backdrop-blur-xl hover:border-amber-500/20 transition-all duration-500 shadow-[0_8px_40px_rgba(0,0,0,0.4)] hover:shadow-[0_16px_60px_rgba(217,119,6,0.08)]">
-      {/* Ambient glow on hover */}
-      <div className="absolute -top-32 -right-32 w-96 h-96 bg-gradient-to-br from-amber-500/[0.04] to-orange-600/[0.02] rounded-full blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
+    <div className="group relative rounded-2xl overflow-hidden border border-white/[0.08] bg-[#0c0d12]/80 backdrop-blur-xl hover:border-amber-500/25 transition-all duration-500 shadow-[0_8px_40px_rgba(0,0,0,0.4)] hover:shadow-[0_16px_60px_rgba(217,119,6,0.08)]">
+      {/* Ambient glows */}
+      <div className="absolute -top-32 -right-32 w-96 h-96 bg-gradient-to-br from-amber-500/[0.05] to-orange-600/[0.02] rounded-full blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
       <div className="absolute -bottom-32 -left-32 w-80 h-80 bg-gradient-to-tr from-orange-500/[0.03] to-amber-500/[0.01] rounded-full blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-0">
-        {/* Image Panel */}
-        <div className="relative h-[280px] lg:h-[460px] overflow-hidden">
-          <Image
-            src={project.image}
-            alt={project.title}
-            fill
-            sizes="(max-width: 1024px) 100vw, 50vw"
-            className="object-cover object-center transition-transform duration-700 group-hover:scale-[1.03]"
-            priority
-          />
-          {/* Image gradient overlay */}
-          <div className="absolute inset-0 bg-gradient-to-r from-transparent via-[#0c0d12]/10 to-[#0c0d12]/70 hidden lg:block" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0c0d12] via-[#0c0d12]/30 to-transparent lg:hidden" />
-
-          {/* Shimmer line on hover */}
-          <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none">
-            <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-amber-400/40 to-transparent" />
-          </div>
-
-          {/* Featured badge */}
-          <div className="absolute top-4 left-4 flex items-center gap-2">
-            <div className="px-3 py-1.5 rounded-full bg-gradient-to-r from-amber-600/90 to-orange-600/90 backdrop-blur-md text-[10px] font-bold uppercase tracking-widest text-white shadow-[0_2px_12px_rgba(217,119,6,0.3)]">
-              ★ Featured Project
+      <div className="p-6 lg:p-8 flex flex-col gap-6">
+        {/* Header Row */}
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-white/[0.06]">
+          <div>
+            <div className="flex items-center gap-2.5 mb-1.5">
+              <span className="px-3 py-1 rounded-full bg-gradient-to-r from-amber-600 to-orange-600 text-[10px] font-bold uppercase tracking-widest text-white shadow-[0_2px_12px_rgba(217,119,6,0.3)]">
+                ★ Featured Project
+              </span>
+              <span className="text-[11px] font-mono text-amber-500/70 uppercase tracking-wider">
+                Full-Stack Marketplace
+              </span>
             </div>
+            <h3 className="text-2xl lg:text-3xl font-bold text-white tracking-tight">
+              {project.title}
+            </h3>
           </div>
+
+          <NavTabs projectId={project.id} currentTab={currentTab} onTabChange={onTabChange} />
         </div>
 
-        {/* Content Panel */}
-        <div className="relative p-7 lg:p-8 flex flex-col justify-between">
-          {/* Title + Tabs */}
-          <div>
-            <div className="flex items-start justify-between mb-1">
-              <div>
-                <h3 className="text-2xl lg:text-3xl font-bold text-white tracking-tight">
-                  {project.title}
-                </h3>
-                <p className="text-[11px] font-mono text-amber-500/60 tracking-wider uppercase mt-1">
-                  P2P Rental Marketplace • Full-Stack
-                </p>
+        {/* Content & Browser Preview Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          {/* Browser Window Mockup */}
+          <div className="lg:col-span-7 rounded-xl overflow-hidden border border-white/10 bg-zinc-950 shadow-2xl group/mockup">
+            {/* Browser Top Bar */}
+            <div className="flex items-center justify-between px-3.5 py-2.5 bg-zinc-900/90 border-b border-white/5">
+              <div className="flex items-center gap-1.5">
+                <div className="w-2.5 h-2.5 rounded-full bg-rose-500/80" />
+                <div className="w-2.5 h-2.5 rounded-full bg-amber-500/80" />
+                <div className="w-2.5 h-2.5 rounded-full bg-emerald-500/80" />
               </div>
+              <div className="px-3 py-0.5 rounded-md bg-zinc-950/80 border border-white/5 text-[10px] font-mono text-zinc-400 truncate max-w-[240px] flex items-center gap-1.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse shrink-0" />
+                rentora-sandy.vercel.app
+              </div>
+              <div className="w-8" />
             </div>
 
-            {/* Tabs */}
-            <div className="mt-4 mb-5 pb-3 border-b border-white/[0.06]">
-              <NavTabs projectId={project.id} currentTab={currentTab} onTabChange={onTabChange} />
-            </div>
-
-            {/* Tab Content */}
-            <div className="min-h-[200px] text-sm leading-relaxed text-zinc-400">
-              <TabContent currentTab={currentTab} project={project} isFeatured />
+            {/* Screenshot Frame */}
+            <div className="relative aspect-[16/10] w-full overflow-hidden bg-zinc-950">
+              <Image
+                src={project.image}
+                alt={project.title}
+                fill
+                sizes="(max-width: 1024px) 100vw, 60vw"
+                className="object-cover object-top transition-transform duration-700 group-hover/mockup:scale-[1.02]"
+                priority
+              />
             </div>
           </div>
 
-          {/* Action Buttons */}
-          <ActionButtons project={project} isFeatured />
+          {/* Right Details Panel */}
+          <div className="lg:col-span-5 flex flex-col justify-between h-full min-h-[340px]">
+            <div className="text-sm leading-relaxed text-zinc-400">
+              <TabContent currentTab={currentTab} project={project} isFeatured />
+            </div>
+
+            <ActionButtons project={project} isFeatured />
+          </div>
         </div>
       </div>
     </div>
@@ -464,39 +467,41 @@ const ProjectCard: React.FC<{
     className="group/card"
   >
     <div className="relative flex flex-col h-full rounded-xl overflow-hidden border border-white/[0.06] bg-[#0c0d12]/60 backdrop-blur-xl hover:border-amber-500/15 transition-all duration-500 shadow-[0_4px_24px_rgba(0,0,0,0.3)] hover:shadow-[0_8px_40px_rgba(217,119,6,0.06)]">
-      {/* Subtle corner glow */}
+      {/* Corner glow */}
       <div className="absolute -top-16 -right-16 w-48 h-48 bg-gradient-to-br from-amber-500/[0.03] to-transparent rounded-full blur-2xl opacity-0 group-hover/card:opacity-100 transition-opacity duration-500 pointer-events-none" />
 
-      {/* Project Image */}
-      <div className="relative w-full h-[190px] overflow-hidden">
-        {project.image.endsWith(".svg") ? (
-          <div className="flex flex-col items-center justify-center h-full gap-3 opacity-30 select-none bg-zinc-900/50">
-            <Layers className="w-10 h-10 text-zinc-400" />
-            <span className="text-[10px] font-mono tracking-wider">SaaS Mockup</span>
+      {/* Browser Frame Image */}
+      <div className="relative w-full overflow-hidden border-b border-white/[0.06] bg-zinc-950">
+        {/* Mini Browser Bar */}
+        <div className="flex items-center justify-between px-3 py-1.5 bg-zinc-900/80 border-b border-white/5">
+          <div className="flex items-center gap-1.5">
+            <div className="w-2 h-2 rounded-full bg-rose-500/70" />
+            <div className="w-2 h-2 rounded-full bg-amber-500/70" />
+            <div className="w-2 h-2 rounded-full bg-emerald-500/70" />
           </div>
-        ) : (
-          <>
+          {project.isPrivate && (
+            <div className="px-2 py-0.5 rounded bg-zinc-950 border border-white/[0.08] text-[9px] text-zinc-400 font-mono uppercase tracking-wider">
+              Private
+            </div>
+          )}
+        </div>
+
+        <div className="relative aspect-[16/10] w-full overflow-hidden">
+          {project.image.endsWith(".svg") ? (
+            <div className="flex flex-col items-center justify-center h-full gap-3 opacity-30 select-none bg-zinc-900/50">
+              <Layers className="w-10 h-10 text-zinc-400" />
+              <span className="text-[10px] font-mono tracking-wider">SaaS Mockup</span>
+            </div>
+          ) : (
             <Image
               src={project.image}
               alt={project.title}
               fill
               sizes="(max-width: 768px) 100vw, 500px"
-              className="object-cover transition-transform duration-700 group-hover/card:scale-[1.04]"
+              className="object-cover object-top transition-transform duration-700 group-hover/card:scale-[1.03]"
             />
-            {/* Bottom gradient fade */}
-            <div className="absolute inset-0 bg-gradient-to-t from-[#0c0d12] via-transparent to-transparent" />
-          </>
-        )}
-
-        {/* Top-right badge */}
-        {project.isPrivate && (
-          <div className="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-zinc-950/80 backdrop-blur-md border border-white/[0.08] text-[9px] text-zinc-400 font-mono uppercase tracking-wider">
-            Private Codebase
-          </div>
-        )}
-
-        {/* Hover shimmer line */}
-        <div className="absolute bottom-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-amber-400/30 to-transparent opacity-0 group-hover/card:opacity-100 transition-opacity duration-500" />
+          )}
+        </div>
       </div>
 
       {/* Card Body */}
