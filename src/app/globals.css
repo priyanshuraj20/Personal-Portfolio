@@ -1017,25 +1017,15 @@ button, input, textarea {
   line-height: 1.1;
   color: #ffffff;
   letter-spacing: 0.02em;
-  margin-bottom: 8px;
+  margin-bottom: 14px;
   text-shadow: 0 0 40px rgba(255, 255, 255, 0.18);
-}
-
-.intro-quote {
-  font-family: var(--font-mono);
-  font-size: clamp(10px, 1.3vw, 13px);
-  color: #71717a;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  margin-bottom: 12px;
-  max-width: 600px;
 }
 
 .intro-subtext {
   font-family: var(--font-mono);
-  font-size: 9px;
+  font-size: 10px;
   letter-spacing: 0.22em;
-  color: #52525b;
+  color: #71717a;
 }
 
 .intro-skip-button {

@@ -10,16 +10,16 @@ export function IntroSplash() {
     // Lock body scroll while splash is active
     document.body.style.overflow = "hidden";
 
-    // Stay visible comfortably for 3.2 seconds, then begin smooth fade-out
+    // Stay visible comfortably for 2.8 seconds, then begin smooth fade-out
     const fadeTimer = setTimeout(() => {
       setFading(true);
-    }, 3200);
+    }, 2800);
 
-    // Completely unmount after fade transition completes (4.0 seconds total)
+    // Completely unmount after fade transition completes (3.6s total)
     const removeTimer = setTimeout(() => {
       setVisible(false);
       document.body.style.overflow = "";
-    }, 4000);
+    }, 3600);
 
     return () => {
       clearTimeout(fadeTimer);
@@ -33,7 +33,7 @@ export function IntroSplash() {
     setTimeout(() => {
       setVisible(false);
       document.body.style.overflow = "";
-    }, 450);
+    }, 400);
   };
 
   if (!visible) return null;
@@ -47,10 +47,7 @@ export function IntroSplash() {
     >
       <div className="intro-center">
         <h1 className="intro-signature">Priyanshu Raj</h1>
-        <p className="intro-quote">
-          &ldquo;As long as I live, there are infinite possibilities.&rdquo;
-        </p>
-        <span className="intro-subtext">SOFTWARE ENGINEER &middot; BACKEND ARCHITECT</span>
+    
       </div>
 
       <button
