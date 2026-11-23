@@ -7,27 +7,19 @@ export function IntroSplash() {
   const [fading, setFading] = useState(false);
 
   useEffect(() => {
-    // Check if user already saw the intro in this browser tab session
-    const seen = sessionStorage.getItem("intro_seen_priyanshu");
-    if (seen) {
-      setVisible(false);
-      return;
-    }
-
     // Lock body scroll while splash is active
     document.body.style.overflow = "hidden";
 
-    // Auto fade-out after 2.2 seconds
+    // Stay visible comfortably for 3.2 seconds, then begin smooth fade-out
     const fadeTimer = setTimeout(() => {
       setFading(true);
-    }, 2200);
+    }, 3200);
 
-    // Completely unmount after fade transition completes (2.8s)
+    // Completely unmount after fade transition completes (4.0 seconds total)
     const removeTimer = setTimeout(() => {
       setVisible(false);
       document.body.style.overflow = "";
-      sessionStorage.setItem("intro_seen_priyanshu", "true");
-    }, 2800);
+    }, 4000);
 
     return () => {
       clearTimeout(fadeTimer);
@@ -41,8 +33,7 @@ export function IntroSplash() {
     setTimeout(() => {
       setVisible(false);
       document.body.style.overflow = "";
-      sessionStorage.setItem("intro_seen_priyanshu", "true");
-    }, 400);
+    }, 450);
   };
 
   if (!visible) return null;
