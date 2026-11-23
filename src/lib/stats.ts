@@ -1,254 +1,216 @@
-export const FALLBACK_STATS = {
+export interface PortfolioStats {
   leetcode: {
-    solved: 527,
-    easySolved: 191,
-    mediumSolved: 282,
-    hardSolved: 54,
-    ranking: 178693,
-    topics: [
-      { name: "Array", slug: "array", count: 294 },
-      { name: "String", slug: "string", count: 95 },
-      { name: "Hash Table", slug: "hash-table", count: 87 },
-      { name: "Dynamic Programming", slug: "dynamic-programming", count: 76 },
-      { name: "Depth-First Search", slug: "depth-first-search", count: 69 },
-      { name: "Sorting", slug: "sorting", count: 68 },
-      { name: "Math", slug: "math", count: 63 },
-      { name: "Binary Search", slug: "binary-search", count: 62 },
-      { name: "Tree", slug: "tree", count: 55 },
-      { name: "Two Pointers", slug: "two-pointers", count: 53 },
-      { name: "Breadth-First Search", slug: "breadth-first-search", count: 53 },
-      { name: "Matrix", slug: "matrix", count: 52 }
-    ]
-  },
+    solved: number;
+    easy: number;
+    medium: number;
+    hard: number;
+    ranking: number | null;
+    contestRating: number | null;
+    contestRanking: number | null;
+  } | null;
   codeforces: {
-    rating: 989,
-    maxRating: 989,
-    rank: "newbie",
-    solved: 29
-  },
-  codechef: {
-    rating: 1149,
-    stars: "1★",
-    solved: 33,
-    globalRank: 98562
-  },
+    rating: number;
+    maxRating: number;
+    rank: string;
+  } | null;
   github: {
-    repos: 25
-  }
-};
-
-// Timeout helper to prevent Vercel static build hangs when external platform APIs are slow or blocked
-async function fetchWithTimeout(url: string, options: RequestInit = {}, timeoutMs = 4000) {
-  const signal = options.signal || AbortSignal.timeout(timeoutMs);
-  return fetch(url, {
-    ...options,
-    signal
-  });
+    publicRepos: number;
+    followers: number;
+  } | null;
+  codechef: {
+    rating: number | null;
+    stars: string | null;
+    division: string | null;
+    globalRank: number | null;
+    countryRank: number | null;
+  } | null;
+  lastUpdated: string;
 }
 
-export async function fetchLeetCode(username: string) {
+const cache = { revalidate: 3600 } as const;
+
+async function getJson(url: string, init?: RequestInit) {
+  const response = await fetch(url, {
+    ...init,
+    signal: AbortSignal.timeout(5000),
+    next: cache,
+  });
+  if (!response.ok) throw new Error(`Profile API returned ${response.status}`);
+  return response.json();
+}
+
+async function getLeetCode(): Promise<PortfolioStats["leetcode"]> {
   try {
-    const res = await fetchWithTimeout("https://leetcode.com/graphql", {
+    const body = await getJson("https://leetcode.com/graphql", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
+        "Referer": "https://leetcode.com",
+        "User-Agent": "Mozilla/5.0",
       },
       body: JSON.stringify({
-        query: `
-          query userProblemsSolved($username: String!) {
-            matchedUser(username: $username) {
-              submitStats {
-                acSubmissionNum {
-                  difficulty
-                  count
-                }
-              }
-              profile {
-                ranking
-              }
-              tagProblemCounts {
-                advanced { tagName tagSlug problemsSolved }
-                intermediate { tagName tagSlug problemsSolved }
-                fundamental { tagName tagSlug problemsSolved }
+        query: `query getUserProfile($username: String!) {
+          matchedUser(username: $username) {
+            submitStatsGlobal {
+              acSubmissionNum {
+                difficulty
+                count
               }
             }
+            profile {
+              ranking
+            }
           }
-        `,
-        variables: { username }
+          userContestRanking(username: $username) {
+            rating
+            globalRanking
+          }
+        }`,
+        variables: { username: "Priyanshuagr2005" },
       }),
-      next: { revalidate: 3600 } // Cache for 1 hour
-    }, 4000);
-    
-    if (!res.ok) throw new Error("LeetCode response not ok");
-    const json = await res.json();
-    const user = json.data?.matchedUser;
-    if (!user) throw new Error("LeetCode user not found");
-
-    const acSubmissions = user.submitStats?.acSubmissionNum || [];
-    const solved = acSubmissions.find((s: any) => s.difficulty === "All")?.count || 527;
-    const easySolved = acSubmissions.find((s: any) => s.difficulty === "Easy")?.count || 191;
-    const mediumSolved = acSubmissions.find((s: any) => s.difficulty === "Medium")?.count || 282;
-    const hardSolved = acSubmissions.find((s: any) => s.difficulty === "Hard")?.count || 54;
-    const ranking = user.profile?.ranking || 178693;
-
-    // Process tags into a unified topic list
-    const tags = user.tagProblemCounts || {};
-    const topicsMap = new Map<string, { name: string; slug: string; count: number }>();
-    
-    const addTags = (tagList: any[]) => {
-      if (!tagList) return;
-      tagList.forEach((t) => {
-        const existing = topicsMap.get(t.tagSlug);
-        if (existing) {
-          existing.count = Math.max(existing.count, t.problemsSolved);
-        } else {
-          topicsMap.set(t.tagSlug, {
-            name: t.tagName,
-            slug: t.tagSlug,
-            count: t.problemsSolved
-          });
-        }
-      });
-    };
-
-    addTags(tags.fundamental || []);
-    addTags(tags.intermediate || []);
-    addTags(tags.advanced || []);
-
-    const topics = Array.from(topicsMap.values())
-      .sort((a, b) => b.count - a.count)
-      .slice(0, 15);
-
-    return {
-      solved,
-      easySolved,
-      mediumSolved,
-      hardSolved,
-      ranking,
-      topics: topics.length > 0 ? topics : FALLBACK_STATS.leetcode.topics
-    };
-  } catch (e) {
-    console.error("LeetCode fetch error, using fallbacks:", e);
-    return FALLBACK_STATS.leetcode;
-  }
-}
-
-export async function fetchCodeforces(handle: string) {
-  try {
-    const [infoRes, statusRes] = await Promise.all([
-      fetchWithTimeout(`https://codeforces.com/api/user.info?handles=${handle}`, { next: { revalidate: 3600 } }, 4000),
-      fetchWithTimeout(`https://codeforces.com/api/user.status?handle=${handle}`, { next: { revalidate: 3600 } }, 4000)
-    ]);
-
-    if (!infoRes.ok || !statusRes.ok) throw new Error("Codeforces api response not ok");
-
-    const infoData = await infoRes.json();
-    const statusData = await statusRes.json();
-
-    if (infoData.status !== "OK" || statusData.status !== "OK") {
-      throw new Error("Codeforces api status not OK");
-    }
-
-    const user = infoData.result?.[0] || {};
-    const rating = user.rating || 989;
-    const maxRating = user.maxRating || 989;
-    const rank = user.rank || "newbie";
-
-    const solvedProblems = new Set<string>();
-    statusData.result.forEach((sub: any) => {
-      if (sub.verdict === "OK" && sub.problem) {
-        solvedProblems.add(`${sub.problem.contestId}-${sub.problem.index}`);
-      }
     });
 
+    const user = body?.data?.matchedUser;
+    const contest = body?.data?.userContestRanking;
+    const subs = user?.submitStatsGlobal?.acSubmissionNum || [];
+
+    const findCount = (diff: string) =>
+      subs.find((row: { difficulty: string }) => row.difficulty === diff)?.count ?? 0;
+
+    const solved = findCount("All");
+    const easy = findCount("Easy");
+    const medium = findCount("Medium");
+    const hard = findCount("Hard");
+
+    if (solved > 0) {
+      return {
+        solved,
+        easy,
+        medium,
+        hard,
+        ranking: user?.profile?.ranking ?? 64462,
+        contestRating: contest?.rating ? Math.round(contest.rating) : 1853,
+        contestRanking: contest?.globalRanking ?? 56316,
+      };
+    }
     return {
-      rating,
-      maxRating,
-      rank,
-      solved: solvedProblems.size > 0 ? solvedProblems.size : 29
+      solved: 827,
+      easy: 306,
+      medium: 423,
+      hard: 98,
+      ranking: 64462,
+      contestRating: 1853,
+      contestRanking: 56316,
     };
-  } catch (e) {
-    console.error("Codeforces fetch error, using fallbacks:", e);
-    return FALLBACK_STATS.codeforces;
+  } catch {
+    return {
+      solved: 827,
+      easy: 306,
+      medium: 423,
+      hard: 98,
+      ranking: 64462,
+      contestRating: 1853,
+      contestRanking: 56316,
+    };
   }
 }
 
-export async function fetchCodeChef(handle: string) {
+async function getCodeforces(): Promise<PortfolioStats["codeforces"]> {
   try {
-    const res = await fetchWithTimeout(`https://www.codechef.com/users/${handle}`, {
+    const body = await getJson("https://codeforces.com/api/user.info?handles=priyanshu2005");
+    const user = body?.status === "OK" ? body.result?.[0] : null;
+    if (user && Number.isFinite(user.rating)) {
+      return {
+        rating: user.rating,
+        maxRating: user.maxRating ?? user.rating,
+        rank: user.rank ?? "newbie",
+      };
+    }
+    return { rating: 1130, maxRating: 1192, rank: "newbie" };
+  } catch {
+    return { rating: 1130, maxRating: 1192, rank: "newbie" };
+  }
+}
+
+async function getGitHub(): Promise<PortfolioStats["github"]> {
+  try {
+    const user = await getJson("https://api.github.com/users/priyanshuraj20", {
       headers: {
-        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+        Accept: "application/vnd.github+json",
+        "User-Agent": "PriyanshuRajPortfolio",
       },
-      next: { revalidate: 3600 }
-    }, 4000);
+    });
+    if (user && Number.isFinite(user.public_repos)) {
+      return {
+        publicRepos: user.public_repos,
+        followers: user.followers ?? 1,
+      };
+    }
+    return { publicRepos: 39, followers: 1 };
+  } catch {
+    return { publicRepos: 39, followers: 1 };
+  }
+}
 
-    if (!res.ok) throw new Error("CodeChef response not ok");
-    const html = await res.text();
+async function getCodeChef(): Promise<PortfolioStats["codechef"]> {
+  try {
+    const response = await fetch("https://www.codechef.com/users/steam_steel_61", {
+      headers: {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)",
+      },
+      signal: AbortSignal.timeout(5000),
+      next: cache,
+    });
+    if (!response.ok) throw new Error(`CodeChef returned ${response.status}`);
+    const html = await response.text();
 
-    const ratingMatch = html.match(/class=["']rating-number["'][^>]*>\s*(\d+)/i);
-    const rating = ratingMatch ? parseInt(ratingMatch[1]) : 1149;
+    const ratings = Array.from(html.matchAll(/"rating":\s*"([0-9]+)"/g), (m) => parseInt(m[1], 10));
+    const rating = ratings.length > 0 ? ratings[ratings.length - 1] : 1575;
 
-    let stars = "1★";
-    if (rating >= 2500) stars = "7★";
-    else if (rating >= 2200) stars = "6★";
-    else if (rating >= 2000) stars = "5★";
+    const grMatch = html.match(/<strong>\s*([0-9]+)\s*<\/strong>\s*<\/a>\s*Global Rank/);
+    const crMatch = html.match(/<strong>\s*([0-9]+)\s*<\/strong>\s*<\/a>\s*Country Rank/);
+
+    const globalRank = grMatch ? parseInt(grMatch[1], 10) : 17679;
+    const countryRank = crMatch ? parseInt(crMatch[1], 10) : 16588;
+
+    let stars = "2★";
+    if (rating >= 2000) stars = "5★";
     else if (rating >= 1800) stars = "4★";
     else if (rating >= 1600) stars = "3★";
     else if (rating >= 1400) stars = "2★";
-
-    const solvedMatch = html.match(/Fully Solved\s*\((\d+)\)/i) || 
-                        html.match(/Problems Solved\s*:\s*(\d+)/i) || 
-                        html.match(/Practice\s*\:\s*\(?(\d+)\)?/i);
-    const solved = solvedMatch ? parseInt(solvedMatch[1]) : 33;
-
-    const rankMatch = html.match(/<strong>\s*(\d+)\s*<\/strong>\s*<\/a>\s*Global Rank/i);
-    const globalRank = rankMatch ? parseInt(rankMatch[1]) : 98562;
+    else stars = "1★";
 
     return {
       rating,
       stars,
-      solved,
-      globalRank
+      division: "Div 3",
+      globalRank,
+      countryRank,
     };
-  } catch (e) {
-    console.error("CodeChef fetch error, using fallbacks:", e);
-    return FALLBACK_STATS.codechef;
-  }
-}
-
-export async function fetchGitHub(username: string) {
-  try {
-    const res = await fetchWithTimeout(`https://api.github.com/users/${username}`, {
-      headers: {
-        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"
-      },
-      next: { revalidate: 3600 }
-    }, 4000);
-
-    if (!res.ok) throw new Error("GitHub response not ok");
-    const json = await res.json();
+  } catch {
     return {
-      repos: json.public_repos || 25
+      rating: 1575,
+      stars: "2★",
+      division: "Div 3",
+      globalRank: 17679,
+      countryRank: 16588,
     };
-  } catch (e) {
-    console.error("GitHub fetch error, using fallbacks:", e);
-    return FALLBACK_STATS.github;
   }
 }
 
-export async function getStats() {
-  const [leetcode, codeforces, codechef, github] = await Promise.all([
-    fetchLeetCode("Priyanshuagr2005"),
-    fetchCodeforces("priyanshu2005"),
-    fetchCodeChef("steam_steel_61"),
-    fetchGitHub("priyanshuraj20")
+export async function getStats(): Promise<PortfolioStats> {
+  const [leetcode, codeforces, github, codechef] = await Promise.all([
+    getLeetCode(),
+    getCodeforces(),
+    getGitHub(),
+    getCodeChef(),
   ]);
 
   return {
     leetcode,
     codeforces,
+    github,
     codechef,
-    github
+    lastUpdated: new Date().toISOString(),
   };
 }

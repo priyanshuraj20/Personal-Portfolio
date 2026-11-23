@@ -1,62 +1,29 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
-import "./globals.css";
 import { NavBar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
-import { CustomCursor } from "@/components/custom-cursor";
-import { SocialSidebar } from "@/components/social-sidebar";
-import { AmbientBackground } from "@/components/ambient-background";
-import { LocomotiveScrollProvider } from "@/components/locomotive-scroll-provider";
-
-const sans = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  variable: "--font-sans",
-  display: "swap"
-});
-
-const mono = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-mono",
-  display: "swap"
-});
+import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Priyanshu Raj — Backend & Full-Stack Engineer",
-  description: "Computer Science student at Parul University. Focused on backend engineering, Java DSA, and building real-world software applications.",
+  metadataBase: new URL("https://personal-portfolio-eight-red-13.vercel.app"),
+  title: "Priyanshu Raj | Software Engineer",
+  description: "Priyanshu Raj is a Computer Science undergraduate at Parul University building backend systems and full-stack applications.",
   authors: [{ name: "Priyanshu Raj" }],
-  keywords: ["Priyanshu Raj", "Backend Engineer", "Software Developer", "Java DSA", "Parul University", "Full-Stack Developer", "Trilogy Interview Portfolio"],
   openGraph: {
-    title: "Priyanshu Raj — Backend & Full-Stack Engineer",
-    description: "Computer Science student at Parul University. Focused on backend engineering, Java DSA, and building real-world software applications.",
+    title: "Priyanshu Raj | Software Engineer",
+    description: "Selected projects, experience, and coding profiles.",
     type: "website",
-    locale: "en_US"
   },
-  twitter: {
-    card: "summary_large_image",
-    title: "Priyanshu Raj — Backend & Full-Stack Engineer",
-    description: "Computer Science student at Parul University. Focused on backend engineering, Java DSA, and building real-world software applications."
-  }
+  twitter: { card: "summary_large_image", title: "Priyanshu Raj | Software Engineer" },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html
-      lang="en"
-      className={`${sans.variable} ${mono.variable}`}
-    >
-      <body className="bg-[#030305] text-zinc-100 min-h-screen flex flex-col justify-between selection:bg-indigo-500 selection:text-white">
-        <LocomotiveScrollProvider>
-          <CustomCursor />
-          <AmbientBackground />
-          <SocialSidebar />
-          <NavBar />
-          <main className="flex-grow relative z-10">{children}</main>
-          <Footer />
-        </LocomotiveScrollProvider>
+    <html lang="en">
+      <body>
+        <a className="skip-link" href="#main-content">Skip to content</a>
+        <NavBar />
+        <main id="main-content">{children}</main>
+        <Footer />
       </body>
     </html>
   );
