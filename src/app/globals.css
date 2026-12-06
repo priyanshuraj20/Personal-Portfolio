@@ -511,9 +511,8 @@ textarea {
 }
 
 .explorer-messages {
-  height: 310px;
+  height: 350px;
   overflow-y: auto;
-  scroll-behavior: smooth;
   padding: 22px;
   display: flex;
   flex-direction: column;

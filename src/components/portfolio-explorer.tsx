@@ -34,8 +34,10 @@ export function PortfolioExplorer({ stats }: { stats: PortfolioStats }) {
 
   useEffect(() => {
     const el = messagesRef.current;
-    if (!el) return;
-    el.scrollTo({ top: el.scrollHeight, behavior: "smooth" });
+    if (!el || messages.length <= 1) return;
+    requestAnimationFrame(() => {
+      el.scrollTop = el.scrollHeight;
+    });
   }, [messages]);
 
   function resolveAnswer(raw: string): { node: string; answer: string } {
