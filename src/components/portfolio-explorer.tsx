@@ -1,7 +1,7 @@
 "use client";
 
-import { FormEvent, useState } from "react";
-import { ArrowUp } from "lucide-react";
+import { FormEvent, useEffect, useRef, useState } from "react";
+import { ArrowUp, RotateCcw } from "lucide-react";
 import type { PortfolioStats } from "@/lib/stats";
 
 interface Message {
@@ -9,6 +9,12 @@ interface Message {
   text: string;
   routeNode: string;
 }
+
+const INITIAL_MESSAGE: Message = {
+  role: "bot",
+  routeNode: "router",
+  text: "Hi! I'm Priyanshu's instant portfolio guide (deterministic local router — zero API keys or fluff). Tap any topic below or ask about MoleculeIQ, Rentora, his 1000+ DSA problems, certifications, or tech stack.",
+};
 
 const QUICK_PROMPTS = [
   { id: "moleculeiq", label: "Tell me about MoleculeIQ" },
@@ -23,13 +29,14 @@ const NODES = ["you", "router", "projects", "metrics", "stack", "contact"] as co
 export function PortfolioExplorer({ stats }: { stats: PortfolioStats }) {
   const [activeNode, setActiveNode] = useState<string>("router");
   const [input, setInput] = useState("");
-  const [messages, setMessages] = useState<Message[]>([
-    {
-      role: "bot",
-      routeNode: "router",
-      text: "Hi! I'm Priyanshu's instant portfolio guide (deterministic local router — zero API keys or fluff). Tap any topic below or ask about MoleculeIQ, Rentora, his 1000+ DSA problems, certifications, or tech stack.",
-    },
-  ]);
+  const [messages, setMessages] = useState<Message[]>([INITIAL_MESSAGE]);
+  const messagesRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const el = messagesRef.current;
+    if (!el) return;
+    el.scrollTo({ top: el.scrollHeight, behavior: "smooth" });
+  }, [messages]);
 
   function resolveAnswer(raw: string): { node: string; answer: string } {
     const q = raw.toLowerCase();
@@ -38,7 +45,7 @@ export function PortfolioExplorer({ stats }: { stats: PortfolioStats }) {
       return {
         node: "projects",
         answer:
-          "MoleculeIQ is an AI-Powered Molecule Research Platform (FastAPI, LangGraph, Gemini, React.js, Redis). It runs a parallel 5-agent asyncio pipeline fetching clinical trials, papers, FDA approvals, patents, and repurposing data with live SSE updates, PubChem/openFDA drug normalization, a 0–100 rule-based scoring engine, ReportLab PDF/JSON reports, Upstash Redis 24h caching, and Google OAuth 2.0 + JWT auth.",
+          "MoleculeIQ is an AI-Powered Molecule Research Platform (FastAPI, LangGraph, Gemini, React + Vite, Upstash Redis, Supabase). It runs a parallel 5-agent asyncio pipeline fetching clinical trials, papers, FDA approvals, patents, and repurposing data with live SSE updates, PubChem/openFDA drug normalization, a zero-LLM 0–100 Opportunity Score, ReportLab PDF/JSON reports, and Google OAuth 2.0 + JWT auth.",
       };
     }
 
@@ -83,7 +90,10 @@ export function PortfolioExplorer({ stats }: { stats: PortfolioStats }) {
       q.includes("github") ||
       q.includes("dsa") ||
       q.includes("achieve") ||
-      q.includes("flipkart")
+      q.includes("flipkart") ||
+      q.includes("cgpa") ||
+      q.includes("education") ||
+      q.includes("parul")
     ) {
       const lc = stats.leetcode?.solved ?? 827;
       const cc = stats.codechef?.rating ?? 1575;
@@ -99,7 +109,7 @@ export function PortfolioExplorer({ stats }: { stats: PortfolioStats }) {
       return {
         node: "metrics",
         answer:
-          "Certifications: Python (IBM Developer Skills Network), Java (Basic) (HackerRank), Claude Code 101 (Anthropic Academy), and AI Fundamentals (Cisco).",
+          "Certifications: Python (IBM Developer Skills Network), Claude Code 101 (Anthropic Academy), Java (Basic) (HackerRank), and AI Fundamentals (Cisco). Check section 05 below to open any official certificate.",
       };
     }
 
@@ -116,12 +126,13 @@ export function PortfolioExplorer({ stats }: { stats: PortfolioStats }) {
       q.includes("contact") ||
       q.includes("email") ||
       q.includes("hire") ||
-      q.includes("intern")
+      q.includes("intern") ||
+      q.includes("resume")
     ) {
       return {
         node: "contact",
         answer:
-          "Reach Priyanshu at itzpriyanshudev@gmail.com (+91 9608147859), on LinkedIn, or send a direct email using the Resend-powered contact form at the bottom of this page.",
+          "Reach Priyanshu at itzpriyanshudev@gmail.com (+91 9608147859), on LinkedIn (linkedin.com/in/priyanshuraj2005), view his resume via the top-right Resume button, or send a direct email using the Resend-powered contact form at the bottom of this page.",
       };
     }
 
@@ -150,26 +161,46 @@ export function PortfolioExplorer({ stats }: { stats: PortfolioStats }) {
     handleAsk(input);
   }
 
+  function handleReset() {
+    setMessages([INITIAL_MESSAGE]);
+    setActiveNode("router");
+    setInput("");
+  }
+
   return (
     <div className="explorer-card">
       {/* Deterministic Pipeline Header */}
       <div className="explorer-pipeline" aria-label="Knowledge router pipeline">
-        {NODES.map((node, idx) => (
-          <div key={node} className="flex items-center gap-2">
-            <span
-              className={`pipeline-node ${
-                activeNode === node ? "pipeline-node-active" : ""
-              }`}
-            >
-              {node}
-            </span>
-            {idx < NODES.length - 1 && <span className="pipeline-connector" />}
-          </div>
-        ))}
+        <div className="flex items-center justify-center flex-wrap gap-2 flex-1">
+          {NODES.map((node, idx) => (
+            <div key={node} className="flex items-center gap-2">
+              <span
+                className={`pipeline-node ${
+                  activeNode === node ? "pipeline-node-active" : ""
+                }`}
+              >
+                {node}
+              </span>
+              {idx < NODES.length - 1 && <span className="pipeline-connector" />}
+            </div>
+          ))}
+        </div>
+
+        {messages.length > 1 && (
+          <button
+            type="button"
+            onClick={handleReset}
+            className="p-1.5 rounded-full border border-[var(--border-ink)] bg-white hover:bg-[var(--accent-amber)] transition-colors cursor-pointer"
+            title="Clear conversation"
+            aria-label="Clear conversation"
+          >
+            <RotateCcw size={12} />
+          </button>
+        )}
       </div>
 
       {/* Messages */}
-      <div className="explorer-messages">
+      <div ref={messagesRef} className="explorer-messages">
         {messages.map((msg, i) =>
           msg.role === "user" ? (
             <div key={i} className="msg-bubble-user">
