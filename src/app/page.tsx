@@ -1,106 +1,164 @@
-import Image from "next/image";
-import { ArrowDownRight, ArrowUpRight, ArrowRight, Mail } from "lucide-react";
-import { ContactForm } from "@/components/contact-form";
 import {
-  GithubIcon,
-  LinkedinIcon,
-  LeetCodeIcon,
-  CodeforcesIcon,
+  ArrowDown,
+  ArrowUpRight,
+  Award,
+  Bot,
+  Code2,
+  Cpu,
+  Database,
+  Globe,
+  GraduationCap,
+  Layers,
+  Layout,
+  MapPin,
+  Server,
+  Terminal,
+  Wrench,
+} from "lucide-react";
+import {
   CodeChefIcon,
-  ReactTechIcon,
-  NextjsTechIcon,
-  TypescriptTechIcon,
-  JavaTechIcon,
-  PythonTechIcon,
-  PostgresqlTechIcon,
-  RedisTechIcon,
-  DockerTechIcon,
+  CodeforcesIcon,
+  GithubIcon,
+  LeetCodeIcon,
+  LinkedinIcon,
 } from "@/components/icons";
+import { HeroDesk } from "@/components/hero-desk";
+import { LiveClock } from "@/components/live-clock";
+import { PortfolioExplorer } from "@/components/portfolio-explorer";
+import { ProjectCards } from "@/components/project-cards";
+import { ContactSection } from "@/components/contact-section";
 import { getStats } from "@/lib/stats";
 
 export const revalidate = 3600;
 
-const projects = [
+const TOOLBOX_DRAWERS = [
   {
-    number: "01",
-    title: "Voxa AI",
-    tagline: "Multilingual Speech Translation Platform",
-    description:
-      "A real-time multilingual speech translation engine for live browser audio, streaming transcription, translation, and natural speech synthesis via WebSockets. Includes automated PDF translation and a companion Chrome extension.",
-    image: "/voxaai.png",
-    alt: "Voxa AI application interface",
-    stack: ["Next.js", "FastAPI", "WebSockets", "Whisper", "Gemini AI"],
-    github: "https://github.com/priyanshuraj20/Voxa-ai",
-    live: "https://voxa-ai-two.vercel.app/",
+    title: "Languages",
+    icon: Code2,
+    iconBg: "#f5cb42",
+    pillBg: "#f5cb42",
+    pillColor: "#141413",
+    items: ["Java", "Python", "JavaScript", "SQL"],
   },
   {
-    number: "02",
-    title: "Rentora",
-    tagline: "High-Throughput P2P Rental Marketplace",
-    description:
-      "Full-stack rental platform featuring MongoDB 2dsphere geo-spatial discovery, room-isolated Socket.io chat per booking, server-side Razorpay order creation with HMAC SHA256 verification, Elasticsearch with automatic MongoDB regex fallback, and BullMQ background task workers.",
-    image: "/rentora.png",
-    alt: "Rentora rental marketplace preview",
-    stack: ["Node.js", "Express", "MongoDB", "Redis", "Socket.io", "BullMQ"],
-    github: "https://github.com/priyanshuraj20/Rentora",
-    live: "https://rentora-sandy.vercel.app/",
+    title: "AI & Generative AI",
+    icon: Bot,
+    iconBg: "#3b4eff",
+    iconColor: "#ffffff",
+    pillBg: "#3b4eff",
+    pillColor: "#ffffff",
+    items: ["LLMs", "LangChain", "LangGraph", "RAG", "AI Agents", "Prompt Engineering"],
   },
   {
-    number: "03",
-    title: "VyaparAI",
-    tagline: "WhatsApp Business AI Assistant",
-    description:
-      "Conversational WhatsApp assistant powered by an Agentic AI planner tool-calling loop. Parses handwritten OCR bills, transcribes voice notes via Whisper, tracks customer credit ledgers in PostgreSQL, and maintains temporary multi-turn confirmation state in Redis.",
-    image: "/vyaparai.png",
-    alt: "VyaparAI WhatsApp assistant preview",
-    stack: ["Python", "FastAPI", "PostgreSQL", "Redis", "WhatsApp API", "Groq"],
-    github: "https://github.com/priyanshuraj20/VyaparAi",
-    live: "https://vyaparai-jge7.onrender.com/",
+    title: "Backend",
+    icon: Server,
+    iconBg: "#b7e04d",
+    pillBg: "#b7e04d",
+    pillColor: "#141413",
+    items: ["Node.js", "Express.js", "FastAPI"],
   },
   {
-    number: "04",
-    title: "HealthBridge",
-    tagline: "AI-Powered Healthcare & Hospital Management",
-    description:
-      "Comprehensive healthcare access platform managing patient and hospital workflows, role-based authentication, doctor scheduling, online payments, and secure medical record storage.",
-    image: "/healthbridge.png",
-    alt: "HealthBridge medical platform interface",
-    stack: ["React", "Express", "PostgreSQL", "Prisma ORM", "Tailwind CSS"],
-    github: "https://github.com/priyanshuraj20/HealthBridge-AI-powered-Healthcare-Access-Hospital-Management-Platform",
-    live: "https://hospital-appointment-app-steel.vercel.app/",
+    title: "Frontend",
+    icon: Layout,
+    iconBg: "#e36446",
+    iconColor: "#ffffff",
+    pillBg: "#e36446",
+    pillColor: "#ffffff",
+    items: ["React.js", "HTML", "CSS"],
+  },
+  {
+    title: "Databases",
+    icon: Database,
+    iconBg: "#f5cb42",
+    pillBg: "#f5cb42",
+    pillColor: "#141413",
+    items: ["MongoDB", "MySQL", "Redis"],
+  },
+  {
+    title: "Core CS",
+    icon: Layers,
+    iconBg: "#3b4eff",
+    iconColor: "#ffffff",
+    pillBg: "#3b4eff",
+    pillColor: "#ffffff",
+    items: ["DSA", "OOP", "DBMS", "OS"],
+  },
+  {
+    title: "Tools",
+    icon: Wrench,
+    iconBg: "#f29dc3",
+    pillBg: "#f29dc3",
+    pillColor: "#141413",
+    items: ["Git", "GitHub", "Postman", "VS Code", "Antigravity", "Claude", "ChatGPT"],
   },
 ];
 
-const skills = [
+const CERTIFICATIONS = [
   {
-    label: "Languages",
-    value: "Java (Core, OOP, DSA) · Python · JavaScript · TypeScript · SQL",
+    number: "01",
+    name: "Python",
+    issuer: "IBM Developer Skills Network",
+    focus: "Python programming, data structures & scripting foundations",
+    url: "https://drive.google.com/file/d/1claiq7tzLafwzRwWLvnLqEZ9IYSppTi_/view?usp=sharing",
+    color: "#f5cb42",
+    textColor: "#141413",
   },
   {
-    label: "Backend & Systems",
-    value: "Node.js · Express.js · FastAPI · RESTful APIs · WebSockets · BullMQ Job Queues",
+    number: "02",
+    name: "Claude Code 101",
+    issuer: "Anthropic Academy",
+    focus: "Agentic coding workflows, tool use & prompt engineering",
+    url: "https://drive.google.com/file/d/1tiR8Y1ETs5z1JwoH-OuCPXMAyqZVq9T3/view?usp=sharing",
+    color: "#e36446",
+    textColor: "#ffffff",
   },
   {
-    label: "Databases & Caching",
-    value: "PostgreSQL · MongoDB (2dsphere geospatial) · Redis · Prisma ORM",
+    number: "03",
+    name: "Java (Basic)",
+    issuer: "HackerRank",
+    focus: "Core Java syntax, OOP principles & algorithmic problem solving",
+    url: "https://www.hackerrank.com/certificates/c5b9345fb627",
+    color: "#b7e04d",
+    textColor: "#141413",
   },
   {
-    label: "Frontend & UI",
-    value: "React 19 · Next.js 16 (App Router) · Tailwind CSS · Framer Motion · HTML5 / CSS3",
+    number: "04",
+    name: "AI Fundamentals",
+    issuer: "Cisco",
+    focus: "Machine learning concepts, neural networks & modern AI ethics",
+    url: "https://drive.google.com/file/d/1tLOgWXwG_GUq-fTSxiMoHt3DKQbdWfbp/view?usp=sharing",
+    color: "#3b4eff",
+    textColor: "#ffffff",
+  },
+];
+
+const EXPERTISE = [
+  {
+    title: "AI & Multi-Agent Pipelines",
+    desc: "Parallel LangGraph workflows, RAG systems, drug normalization, and deterministic rule-based scoring.",
+    icon: Cpu,
+    bg: "#3b4eff",
+    color: "#ffffff",
   },
   {
-    label: "DevOps & Tooling",
-    value: "Docker · Git · GitHub · Linux Environment · Postman · Vercel · Render",
+    title: "Scalable Backend Systems",
+    desc: "FastAPI & Node.js REST APIs, BullMQ async workers, Redis caching/blacklisting, and hardened RBAC/CSRF.",
+    icon: Terminal,
+    bg: "#b7e04d",
+    color: "#141413",
   },
   {
-    label: "Core CS Foundations",
-    value: "Data Structures & Algorithms · Object-Oriented Design · DBMS · Operating Systems · Networks",
+    title: "Full-Stack Delivery",
+    desc: "Responsive React.js interfaces, Socket.IO real-time messaging, Razorpay integration, and SSE streaming.",
+    icon: Globe,
+    bg: "#e36446",
+    color: "#ffffff",
   },
 ];
 
 export default async function Home() {
   const stats = await getStats();
-  const formattedDate = stats.lastUpdated
+  const updatedLabel = stats.lastUpdated
     ? new Date(stats.lastUpdated).toLocaleDateString("en-US", {
         month: "short",
         day: "numeric",
@@ -110,480 +168,479 @@ export default async function Home() {
 
   return (
     <>
-      {/* ─── HERO SECTION ─── */}
-      <section id="home" className="hero-section section-wrap">
-        <div className="hero-content">
-          <div className="hero-eyebrow">
-            <span className="status-badge">
-              <span className="status-dot-pulse" />
-              AVAILABLE FOR SDE INTERNSHIPS
+      {/* ─── HERO ─── */}
+      <section id="home" className="section-wrap hero-grid">
+        <div>
+          <div className="flex flex-wrap items-center gap-3 mb-2">
+            <p className="hero-greeting !mb-0">hey there, I&apos;m</p>
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full border border-[var(--border-ink)] bg-[#d9f99d] font-mono-code text-[10px] font-bold shadow-[2px_2px_0px_#141413]">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 animate-pulse" />
+              OPEN TO SDE INTERNSHIPS
             </span>
           </div>
-
-          <h1 className="hero-title">
-            Software Engineer
-            <span className="hero-title-secondary">& Backend Architect</span>
+          <h1 className="hero-name">
+            Priyanshu
+            <br />
+            Raj<span className="hero-name-dot">.</span>
           </h1>
 
-          <p className="hero-subtitle">
-            Computer Science undergraduate at Parul University.
-          </p>
-          <p className="hero-description">
-            Designing resilient distributed backends, AI applications, and
-            high-throughput software architectures with surgical precision.
+          <p className="hero-bio">
+            B.Tech CSE undergraduate at Parul University building full-stack and{" "}
+            <span className="wavy-underline">AI-powered applications</span> with
+            Python, FastAPI, React.js, and Node.js &mdash; focused on{" "}
+            <span className="wavy-underline">
+              LangGraph, RAG &amp; scalable backends
+            </span>
+            .
           </p>
 
-          {/* Minimalist Tech Stack Row */}
-          <div className="hero-tech-strip" aria-label="Core technologies">
-            <span className="tech-badge" title="Java">
-              <JavaTechIcon size={19} />
-              <span>Java</span>
+          <div className="hero-meta-strip">
+            <span className="meta-chip">
+              <GraduationCap size={13} />
+              <span>B.Tech CSE @ Parul University (8.72 CGPA)</span>
             </span>
-            <span className="tech-badge" title="Python">
-              <PythonTechIcon size={19} />
-              <span>Python</span>
+            <span className="meta-chip">
+              <MapPin size={12} />
+              <span>Vadodara, India</span>
             </span>
-            <span className="tech-badge" title="TypeScript">
-              <TypescriptTechIcon size={19} />
-              <span>TypeScript</span>
-            </span>
-            <span className="tech-badge" title="React">
-              <ReactTechIcon size={19} />
-              <span>React</span>
-            </span>
-            <span className="tech-badge" title="Next.js">
-              <NextjsTechIcon size={19} />
-              <span>Next.js</span>
-            </span>
-            <span className="tech-badge" title="PostgreSQL">
-              <PostgresqlTechIcon size={19} />
-              <span>PostgreSQL</span>
-            </span>
-            <span className="tech-badge" title="Redis">
-              <RedisTechIcon size={19} />
-              <span>Redis</span>
-            </span>
-            <span className="tech-badge" title="Docker">
-              <DockerTechIcon size={19} />
-              <span>Docker</span>
-            </span>
+            <LiveClock />
           </div>
 
-          <div className="hero-actions">
-            <a href="#projects" className="action-pill">
-              VIEW SELECTED WORK <ArrowRight size={15} className="ml-1" />
+          <div className="hero-cta-row">
+            <a href="#explore" className="neo-pill neo-pill-cobalt">
+              Explore my brief <ArrowDown size={15} />
             </a>
             <a
               href="/resume"
               target="_blank"
               rel="noopener noreferrer"
-              className="action-link-subtle"
+              className="neo-pill"
             >
-              VIEW RESUME ↗
-            </a>
-          </div>
-        </div>
-
-        <a href="#about" className="hero-scroll-cue" aria-label="Scroll to about section">
-          SCROLL TO EXPLORE <ArrowDownRight size={14} />
-        </a>
-      </section>
-
-      {/* ─── 01: ABOUT SECTION ─── */}
-      <section id="about" className="content-section section-wrap">
-        <div className="section-meta">
-          <p className="section-index">01 / ABOUT</p>
-          <h2 className="section-title">
-            Curiosity, then
-            <br />
-            careful execution.
-          </h2>
-          <p className="section-description">
-            Strong foundation in software engineering, low-level system design,
-            and systematic algorithmic problem solving.
-          </p>
-        </div>
-
-        <div className="section-body about-body">
-          <p className="lead-text">
-            I am a Computer Science undergraduate at Parul University (8.72 / 10 CGPA),
-            focused on backend systems, relational data modeling, and practical AI tooling.
-          </p>
-          <p>
-            My engineering philosophy is rooted in foundational computer science:
-            I approach problems through clean schema designs, deterministic state handling,
-            and strict API contracts. Having solved over{" "}
-            <strong>820+ algorithmic problems in Java</strong>, I develop solutions with strong
-            time/space efficiency and predictable behavior under load.
-          </p>
-          <p>
-            From engineering peer-to-peer marketplaces with geo-indexing and background job queues
-            to building streaming speech translation engines, I love turning complex challenges into
-            dependable production software.
-          </p>
-
-          <div className="metric-cards-grid">
-            <div className="metric-card">
-              <span className="metric-label">EDUCATION</span>
-              <strong className="metric-value">B.Tech Computer Science</strong>
-              <span className="metric-detail">Parul University (2024–Present)</span>
-            </div>
-            <div className="metric-card">
-              <span className="metric-label">ACADEMIC CPI</span>
-              <strong className="metric-value">8.72 / 10.0</strong>
-              <span className="metric-detail">Consistent top quartile</span>
-            </div>
-            <div className="metric-card">
-              <span className="metric-label">ALGORITHMS</span>
-              <strong className="metric-value">820+ Solved</strong>
-              <span className="metric-detail">LeetCode · Codeforces · CodeChef</span>
-            </div>
-            <div className="metric-card">
-              <span className="metric-label">RECOGNITION</span>
-              <strong className="metric-value">3rd Rank Global</strong>
-              <span className="metric-detail">Enginow Coding Contest (Unstop)</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ─── 02: SELECTED WORK ─── */}
-      <section id="projects" className="content-section section-wrap projects-block">
-        <div className="projects-header">
-          <div>
-            <p className="section-index">02 / SELECTED WORK</p>
-            <h2 className="section-title">Systems & Products.</h2>
-          </div>
-          <p className="section-description">
-            Selected full-stack and backend systems. Every project features live deployments
-            and open-source source code repositories.
-          </p>
-        </div>
-
-        <div className="projects-editorial-grid">
-          {projects.map((project) => (
-            <article className="project-editorial-card" key={project.number}>
-              <a
-                className="project-viewport"
-                href={project.live}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`Open ${project.title} live deployment`}
-              >
-                <Image
-                  src={project.image}
-                  alt={project.alt}
-                  fill
-                  sizes="(max-width: 768px) 100vw, 50vw"
-                  className="project-cover"
-                />
-                <span className="project-idx">{project.number}</span>
-                <span className="project-viewport-btn">
-                  <ArrowUpRight size={17} />
-                </span>
-              </a>
-
-              <div className="project-meta">
-                <div className="project-header-row">
-                  <div>
-                    <h3 className="project-name">{project.title}</h3>
-                    <p className="project-tagline">{project.tagline}</p>
-                  </div>
-                  <div className="project-anchor-links">
-                    <a
-                      href={project.github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="icon-anchor"
-                      aria-label={`${project.title} GitHub repository`}
-                      title="GitHub Repository"
-                    >
-                      <GithubIcon size={17} />
-                    </a>
-                    <a
-                      href={project.live}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="icon-anchor"
-                      aria-label={`${project.title} live deployment`}
-                      title="Live Deployment"
-                    >
-                      <ArrowUpRight size={18} />
-                    </a>
-                  </div>
-                </div>
-
-                <p className="project-summary">{project.description}</p>
-
-                <div className="project-tags">
-                  {project.stack.map((item) => (
-                    <span key={item} className="tech-pill">
-                      {item}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      {/* ─── 03: TOOLKIT ─── */}
-      <section id="skills" className="content-section section-wrap">
-        <div className="section-meta">
-          <p className="section-index">03 / TOOLKIT</p>
-          <h2 className="section-title">
-            Technologies &
-            <br />
-            Competencies.
-          </h2>
-          <p className="section-description">
-            The core languages, frameworks, and system primitives I use to build scalable products.
-          </p>
-        </div>
-
-        <div className="section-body toolkit-body">
-          <div className="toolkit-table">
-            {skills.map((skill) => (
-              <div className="toolkit-row" key={skill.label}>
-                <span className="toolkit-category">{skill.label}</span>
-                <p className="toolkit-items">{skill.value}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ─── 04: PROFILES & LIVE CODING STATS ─── */}
-      <section id="profiles" className="content-section section-wrap">
-        <div className="section-meta">
-          <p className="section-index">04 / PROFILES & METRICS</p>
-          <h2 className="section-title">
-            Live Coding
-            <br />
-            Activity.
-          </h2>
-          <p className="section-description">
-            Direct telemetry fetched from public platforms via server APIs. Refreshes periodically
-            with ISR caching.
-          </p>
-          <div className="telemetry-badge">
-            <span className="status-dot-pulse" />
-            <span>Updated: {formattedDate}</span>
-          </div>
-        </div>
-
-        <div className="section-body profiles-body">
-          <div className="metrics-showcase-panel">
-            {/* LeetCode Metric Card */}
-            <div className="profile-metric-item">
-              <div className="profile-title-bar">
-                <span className="profile-platform">
-                  <LeetCodeIcon size={16} /> LeetCode
-                </span>
-                <a
-                  href="https://leetcode.com/u/Priyanshuagr2005/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="profile-link"
-                >
-                  @Priyanshuagr2005 <ArrowUpRight size={13} />
-                </a>
-              </div>
-              <div className="profile-hero-stat">
-                <span className="stat-large">
-                  {stats.leetcode?.solved ?? 827}
-                </span>
-                <span className="stat-sublabel">Problems Solved</span>
-              </div>
-              <div className="stats-breakdown-row">
-                <div>
-                  <span>Easy</span>
-                  <strong>{stats.leetcode?.easy ?? 306}</strong>
-                </div>
-                <div>
-                  <span>Medium</span>
-                  <strong>{stats.leetcode?.medium ?? 423}</strong>
-                </div>
-                <div>
-                  <span>Hard</span>
-                  <strong>{stats.leetcode?.hard ?? 98}</strong>
-                </div>
-                <div>
-                  <span>Contest Rating</span>
-                  <strong>{stats.leetcode?.contestRating ?? 1853}</strong>
-                </div>
-              </div>
-            </div>
-
-            {/* Codeforces Metric Card */}
-            <div className="profile-metric-item">
-              <div className="profile-title-bar">
-                <span className="profile-platform">
-                  <CodeforcesIcon size={16} /> Codeforces
-                </span>
-                <a
-                  href="https://codeforces.com/profile/priyanshu2005"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="profile-link"
-                >
-                  @priyanshu2005 <ArrowUpRight size={13} />
-                </a>
-              </div>
-              <div className="profile-hero-stat">
-                <span className="stat-large">
-                  {stats.codeforces?.rating ?? 1130}
-                </span>
-                <span className="stat-sublabel">
-                  Current Rating · Max {stats.codeforces?.maxRating ?? 1192}
-                </span>
-              </div>
-              <div className="stats-breakdown-row">
-                <div>
-                  <span>Rank</span>
-                  <strong className="capitalize">{stats.codeforces?.rank ?? "Newbie"}</strong>
-                </div>
-                <div>
-                  <span>Division</span>
-                  <strong>Div. 2 / Div. 3</strong>
-                </div>
-                <div>
-                  <span>Platform</span>
-                  <strong>Competitive Programming</strong>
-                </div>
-              </div>
-            </div>
-
-            {/* GitHub Metric Card */}
-            <div className="profile-metric-item">
-              <div className="profile-title-bar">
-                <span className="profile-platform">
-                  <GithubIcon size={16} /> GitHub
-                </span>
-                <a
-                  href="https://github.com/priyanshuraj20"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="profile-link"
-                >
-                  @priyanshuraj20 <ArrowUpRight size={13} />
-                </a>
-              </div>
-              <div className="profile-hero-stat">
-                <span className="stat-large">
-                  {stats.github?.publicRepos ?? 39}
-                </span>
-                <span className="stat-sublabel">Public Repositories</span>
-              </div>
-              <div className="stats-breakdown-row">
-                <div>
-                  <span>Primary Stacks</span>
-                  <strong>TypeScript · Java · Python</strong>
-                </div>
-                <div>
-                  <span>Followers</span>
-                  <strong>{stats.github?.followers ?? 1}</strong>
-                </div>
-                <div>
-                  <span>Repositories</span>
-                  <strong>Open Source</strong>
-                </div>
-              </div>
-            </div>
-
-            {/* CodeChef Card */}
-            <div className="profile-metric-item">
-              <div className="profile-title-bar">
-                <span className="profile-platform">
-                  <CodeChefIcon size={16} /> CodeChef
-                </span>
-                <a
-                  href="https://www.codechef.com/users/steam_steel_61"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="profile-link"
-                >
-                  @steam_steel_61 <ArrowUpRight size={13} />
-                </a>
-              </div>
-              <div className="profile-hero-stat">
-                <span className="stat-large">
-                  {stats.codechef?.rating ?? 1575}
-                </span>
-                <span className="stat-sublabel">
-                  Current Rating · {stats.codechef?.stars ?? "2★"} ({stats.codechef?.division ?? "Div 3"})
-                </span>
-              </div>
-              <div className="stats-breakdown-row">
-                <div>
-                  <span>Global Rank</span>
-                  <strong>{stats.codechef?.globalRank ? stats.codechef.globalRank.toLocaleString() : "17,679"}</strong>
-                </div>
-                <div>
-                  <span>Country Rank</span>
-                  <strong>{stats.codechef?.countryRank ? stats.codechef.countryRank.toLocaleString() : "16,588"}</strong>
-                </div>
-                <div>
-                  <span>Division</span>
-                  <strong>{stats.codechef?.division ?? "Div 3"}</strong>
-                </div>
-                <div>
-                  <span>Rating Badge</span>
-                  <strong>{stats.codechef?.stars ?? "2★"} · Bronze</strong>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ─── 05: CONTACT SECTION ─── */}
-      <section id="contact" className="content-section section-wrap contact-block">
-        <div className="section-meta">
-          <p className="section-index">05 / CONTACT</p>
-          <h2 className="section-title">
-            Let’s build
-            <br />
-            something resilient.
-          </h2>
-          <p className="section-description">
-            Available for Software Engineering internships, backend development roles,
-            or discussions on distributed systems.
-          </p>
-
-          <div className="contact-methods">
-            <a
-              href="mailto:itzpriyanshudev@gmail.com"
-              className="contact-channel"
-            >
-              <Mail size={16} />
-              <span>itzpriyanshudev@gmail.com</span>
-            </a>
-            <a
-              href="https://linkedin.com/in/priyanshu-raj-8b4140308"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="contact-channel"
-            >
-              <LinkedinIcon size={16} />
-              <span>linkedin.com/in/priyanshu-raj-8b4140308</span>
+              Resume <ArrowUpRight size={15} />
             </a>
             <a
               href="https://github.com/priyanshuraj20"
               target="_blank"
               rel="noopener noreferrer"
-              className="contact-channel"
+              className="neo-pill"
             >
-              <GithubIcon size={16} />
-              <span>github.com/priyanshuraj20</span>
+              <GithubIcon size={15} /> GitHub <ArrowUpRight size={14} />
+            </a>
+            <a
+              href="https://www.linkedin.com/in/priyanshuraj2005"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="neo-pill"
+            >
+              <LinkedinIcon size={15} /> LinkedIn <ArrowUpRight size={14} />
             </a>
           </div>
         </div>
 
-        <div className="section-body contact-form-wrapper">
-          <ContactForm />
+        <HeroDesk />
+      </section>
+
+      {/* ─── 01: BRIEF / INTERACTIVE EXPLORER ─── */}
+      <section id="explore" className="section-wrap editorial-section">
+        <div className="split-grid">
+          <div className="sticky-meta">
+            <span className="section-tag">01 &middot; brief</span>
+            <h2 className="section-heading-lg">
+              Skip the CV.
+              <br />
+              <span className="text-[var(--accent-cobalt)]">Query my work.</span>
+            </h2>
+            <p className="section-aside-hand">
+              (deterministic local router &mdash; zero API keys or fluff)
+            </p>
+          </div>
+
+          <PortfolioExplorer stats={stats} />
         </div>
+      </section>
+
+      {/* ─── 02: LIVE CODING METRICS, ACHIEVEMENTS & CERTIFICATIONS ─── */}
+      <section id="metrics" className="section-wrap editorial-section">
+        <div className="split-grid">
+          <div className="sticky-meta">
+            <span className="section-tag">02 &middot; metrics</span>
+            <h2 className="section-heading-lg">
+              Proof in
+              <br />
+              numbers.
+            </h2>
+            <p className="section-aside-hand mb-4">
+              (live telemetry, refreshed hourly)
+            </p>
+            <p className="font-mono-code text-[11px] text-[var(--ink-muted)]">
+              Last synced: {updatedLabel}
+            </p>
+          </div>
+
+          <div>
+            <div className="metrics-grid">
+              {/* LeetCode */}
+              <div className="metric-neo-card">
+                <div className="metric-top-bar">
+                  <span
+                    className="metric-platform-pill"
+                    style={{ backgroundColor: "#f5cb42" }}
+                  >
+                    <LeetCodeIcon size={14} /> LeetCode
+                  </span>
+                  <a
+                    href="https://leetcode.com/u/Priyanshuagr2005/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-mono-code text-xs text-[var(--ink-secondary)] hover:underline inline-flex items-center gap-1"
+                  >
+                    @Priyanshuagr2005 <ArrowUpRight size={12} />
+                  </a>
+                </div>
+                <div>
+                  <div className="metric-big-num">
+                    {stats.leetcode?.solved ?? 827}
+                  </div>
+                  <div className="text-xs text-[var(--ink-muted)] font-mono-code mt-1">
+                    Problems Solved &middot; Peak Rating 1908 (Top 6.43%)
+                  </div>
+                </div>
+                <div className="metric-sub-grid">
+                  <div>
+                    <div className="metric-sub-label">Easy / Med / Hard</div>
+                    <div className="metric-sub-val">
+                      {stats.leetcode?.easy ?? 306} /{" "}
+                      {stats.leetcode?.medium ?? 423} /{" "}
+                      {stats.leetcode?.hard ?? 98}
+                    </div>
+                  </div>
+                  <div>
+                    <div className="metric-sub-label">Current Contest</div>
+                    <div className="metric-sub-val">
+                      {stats.leetcode?.contestRating ?? 1853}
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* CodeChef */}
+              <div className="metric-neo-card">
+                <div className="metric-top-bar">
+                  <span
+                    className="metric-platform-pill"
+                    style={{ backgroundColor: "#b7e04d" }}
+                  >
+                    <CodeChefIcon size={14} /> CodeChef
+                  </span>
+                  <a
+                    href="https://www.codechef.com/users/steam_steel_61"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-mono-code text-xs text-[var(--ink-secondary)] hover:underline inline-flex items-center gap-1"
+                  >
+                    @steam_steel_61 <ArrowUpRight size={12} />
+                  </a>
+                </div>
+                <div>
+                  <div className="metric-big-num">
+                    {stats.codechef?.rating ?? 1575}
+                  </div>
+                  <div className="text-xs text-[var(--ink-muted)] font-mono-code mt-1">
+                    {stats.codechef?.stars ?? "2★"} &middot;{" "}
+                    {stats.codechef?.division ?? "Div 3"}
+                  </div>
+                </div>
+                <div className="metric-sub-grid">
+                  <div>
+                    <div className="metric-sub-label">Global Rank</div>
+                    <div className="metric-sub-val">
+                      {stats.codechef?.globalRank
+                        ? stats.codechef.globalRank.toLocaleString()
+                        : "17,679"}
+                    </div>
+                  </div>
+                  <div>
+                    <div className="metric-sub-label">Country Rank</div>
+                    <div className="metric-sub-val">
+                      {stats.codechef?.countryRank
+                        ? stats.codechef.countryRank.toLocaleString()
+                        : "16,588"}
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Codeforces */}
+              <div className="metric-neo-card">
+                <div className="metric-top-bar">
+                  <span
+                    className="metric-platform-pill"
+                    style={{ backgroundColor: "#3b4eff", color: "#ffffff" }}
+                  >
+                    <CodeforcesIcon size={14} /> Codeforces
+                  </span>
+                  <a
+                    href="https://codeforces.com/profile/priyanshu2005"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-mono-code text-xs text-[var(--ink-secondary)] hover:underline inline-flex items-center gap-1"
+                  >
+                    @priyanshu2005 <ArrowUpRight size={12} />
+                  </a>
+                </div>
+                <div>
+                  <div className="metric-big-num">
+                    {stats.codeforces?.rating ?? 1130}
+                  </div>
+                  <div className="text-xs text-[var(--ink-muted)] font-mono-code mt-1">
+                    Current Rating (Max {stats.codeforces?.maxRating ?? 1192})
+                  </div>
+                </div>
+                <div className="metric-sub-grid">
+                  <div>
+                    <div className="metric-sub-label">Rank</div>
+                    <div className="metric-sub-val capitalize">
+                      {stats.codeforces?.rank ?? "Newbie"}
+                    </div>
+                  </div>
+                  <div>
+                    <div className="metric-sub-label">Contests</div>
+                    <div className="metric-sub-val">Div. 2 / Div. 3</div>
+                  </div>
+                </div>
+              </div>
+
+              {/* GitHub */}
+              <div className="metric-neo-card">
+                <div className="metric-top-bar">
+                  <span
+                    className="metric-platform-pill"
+                    style={{ backgroundColor: "#f29dc3" }}
+                  >
+                    <GithubIcon size={14} /> GitHub
+                  </span>
+                  <a
+                    href="https://github.com/priyanshuraj20"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-mono-code text-xs text-[var(--ink-secondary)] hover:underline inline-flex items-center gap-1"
+                  >
+                    @priyanshuraj20 <ArrowUpRight size={12} />
+                  </a>
+                </div>
+                <div>
+                  <div className="metric-big-num">
+                    {stats.github?.publicRepos ?? 39}
+                  </div>
+                  <div className="text-xs text-[var(--ink-muted)] font-mono-code mt-1">
+                    Public Repositories
+                  </div>
+                </div>
+                <div className="metric-sub-grid">
+                  <div>
+                    <div className="metric-sub-label">Core Languages</div>
+                    <div className="metric-sub-val">Java · Python · JS</div>
+                  </div>
+                  <div>
+                    <div className="metric-sub-label">Followers</div>
+                    <div className="metric-sub-val">
+                      {stats.github?.followers ?? 1}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Academic & Resume Achievements Banner */}
+            <div className="academic-banner">
+              <div>
+                <div className="metric-sub-label">Education</div>
+                <div className="text-sm font-bold mt-0.5">Parul University</div>
+                <div className="text-xs text-[var(--ink-muted)]">
+                  May 2024 &ndash; Apr 2028
+                </div>
+              </div>
+              <div>
+                <div className="metric-sub-label">CGPA</div>
+                <div className="text-sm font-bold mt-0.5">8.72 / 10</div>
+                <div className="text-xs text-[var(--ink-muted)]">
+                  B.Tech CSE
+                </div>
+              </div>
+              <div>
+                <div className="metric-sub-label">DSA Aggregate</div>
+                <div className="text-sm font-bold mt-0.5">1000+ Solved</div>
+                <div className="text-xs text-[var(--ink-muted)]">
+                  LeetCode · GFG · CodeChef
+                </div>
+              </div>
+              <div>
+                <div className="metric-sub-label">Flipkart GRiD 8.0</div>
+                <div className="text-sm font-bold mt-0.5">Pre-Finalist</div>
+                <div className="text-xs text-[var(--ink-muted)]">
+                  National Coding Challenge
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ─── 03: SELECTED WORK (FLIP CARDS) ─── */}
+      <section id="work" className="section-wrap editorial-section">
+        <div className="mb-10">
+          <span className="section-tag">03 &middot; work</span>
+          <div className="flex flex-wrap items-end justify-between gap-4 mt-3">
+            <h2 className="section-heading-lg !my-0">Things I&apos;ve built.</h2>
+            <p className="section-aside-hand">
+              (click &ldquo;flip for architecture&rdquo; on any card)
+            </p>
+          </div>
+        </div>
+
+        <ProjectCards />
+      </section>
+
+      {/* ─── 04: TOOLBOX (STICKER DRAWER) ─── */}
+      <section id="toolbox" className="section-wrap editorial-section">
+        <div className="split-grid">
+          <div className="sticky-meta">
+            <span className="section-tag">04 &middot; toolbox</span>
+            <h2 className="section-heading-lg">
+              My sticker
+              <br />
+              drawer.
+            </h2>
+            <p className="section-aside-hand">
+              (every skill straight from my resume)
+            </p>
+          </div>
+
+          <div>
+            <div className="sticker-drawer">
+              {TOOLBOX_DRAWERS.map((group) => {
+                const Icon = group.icon;
+                return (
+                  <div key={group.title} className="drawer-compartment">
+                    <div className="compartment-header">
+                      <span
+                        className="compartment-icon"
+                        style={{
+                          backgroundColor: group.iconBg,
+                          color: group.iconColor ?? "#141413",
+                        }}
+                      >
+                        <Icon size={14} />
+                      </span>
+                      <span>{group.title}</span>
+                    </div>
+
+                    <div className="drawer-stickers">
+                      {group.items.map((item) => (
+                        <span
+                          key={item}
+                          className="drawer-sticker-pill"
+                          style={{
+                            backgroundColor: group.pillBg,
+                            color: group.pillColor,
+                          }}
+                        >
+                          {item}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+
+            <h3 className="text-base font-bold mt-8 mb-3">
+              Additional engineering focus
+            </h3>
+            <div className="expertise-grid">
+              {EXPERTISE.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <div key={item.title} className="expertise-card">
+                    <span
+                      className="compartment-icon mb-3"
+                      style={{ backgroundColor: item.bg, color: item.color }}
+                    >
+                      <Icon size={14} />
+                    </span>
+                    <h4 className="font-bold text-sm mb-1">{item.title}</h4>
+                    <p className="text-xs text-[var(--ink-secondary)] leading-relaxed">
+                      {item.desc}
+                    </p>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ─── 05: CERTIFICATIONS ─── */}
+      <section id="certifications" className="section-wrap editorial-section">
+        <div className="split-grid">
+          <div className="sticky-meta">
+            <span className="section-tag">05 &middot; certifications</span>
+            <h2 className="section-heading-lg">
+              Verified
+              <br />
+              credentials.
+            </h2>
+            <p className="section-aside-hand">
+              (click any card to open the official certificate)
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            {CERTIFICATIONS.map((cert) => (
+              <a
+                key={cert.name}
+                href={cert.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="neo-card p-5 flex flex-col justify-between gap-4 hover:-translate-y-0.5 transition-transform"
+              >
+                <div>
+                  <div className="flex items-center justify-between mb-3">
+                    <span
+                      className="px-2.5 py-0.5 rounded-full border border-[var(--border-ink)] font-mono-code text-[11px] font-bold"
+                      style={{
+                        backgroundColor: cert.color,
+                        color: cert.textColor,
+                      }}
+                    >
+                      {cert.number}
+                    </span>
+                    <Award size={16} className="text-[var(--ink-muted)]" />
+                  </div>
+                  <h3 className="text-lg font-bold tracking-tight">
+                    {cert.name}
+                  </h3>
+                  <p className="font-mono-code text-xs text-[var(--ink-secondary)] mt-0.5">
+                    {cert.issuer}
+                  </p>
+                  <p className="text-xs text-[var(--ink-muted)] mt-2 leading-relaxed">
+                    {cert.focus}
+                  </p>
+                </div>
+
+                <div className="pt-3 border-t border-black/10 flex items-center justify-between font-mono-code text-xs font-semibold">
+                  <span>View Certificate</span>
+                  <ArrowUpRight size={14} />
+                </div>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ─── 06: CONTACT ─── */}
+      <section id="contact" className="section-wrap editorial-section">
+        <ContactSection />
       </section>
     </>
   );
